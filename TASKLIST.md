@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.0
+version: 1.1
 status: active
 frozen: false
 ---
@@ -13,17 +13,6 @@ frozen: false
 
 > 统计口径：本文件与根级 `TASKLIST-ARCHIVE-<YYYY>.md` 为唯一在办/统计源；`## Backlog` 不计入完成度。
 > 状态仅使用 🔄 / ⏳ / ⛔ / ⏸ / ⬜，本文件禁止出现完成态勾选符号。
-
-## M1 文档规范切换
-
-| Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
-|---------|------|--------|------|------|--------|------|---------|------|
-| ACTORA-GW-101 | gateway | actora 组 | 补齐网关条件必选文档（OpenAPI/数据模型/runbook） | 🔄 | 🔺 | — | 📅 2026-12-04 | 见 `docs/api/`、`docs/data-model.md`、`docs/runbook/` |
-| ACTORA-CTR-101 | contracts | actora 组 | 补齐合约部署与地址轮换说明 | ⏳ | 🔼 | — | 📅 2026-12-05 | 依据 `actora-contracts/CONTRACTS.md` |
-| ACTORA-SDK-101 | sdk | actora 组 | 补齐 SDK 版本矩阵与弃用策略 | ⏳ | 🔼 | — | 📅 2026-12-05 | 见 `docs/sdk/` |
-| ACTORA-MCP-101 | mcp | actora 组 | 补齐 MCP 工具清单与鉴权说明 | ⏳ | 🔼 | — | 📅 2026-12-05 | 见 `docs/mcp/` |
-| ACTORA-EX-101 | examples | actora 组 | 建立示例索引并核对可运行脚本 | ⏳ | 🔽 | — | 📅 2026-12-05 | 见 `examples/README.md` |
-| ACTORA-WEB-101 | web | actora 组 | 补齐前端部署与回滚说明 | ⏳ | 🔽 | — | 📅 2026-12-05 | 见 `docs/modules/web/DEPLOY.md` |
 
 ## M2 网关安全收口
 
@@ -64,6 +53,7 @@ frozen: false
 | ACTORA-EX-103 | examples | actora 组 | 增加自建市场最小示例 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-GW-112 | gateway | actora 组 | OpenAPI 覆盖 admin 与 internal 路由 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-WEB-103 | web | actora 组 | 多语言文档站同步 | ⬜ | 🔽 | — | — | 待排期 |
+| ACTORA-WEB-104 | web | actora 组 | PRD 草案评审与定稿 | ⬜ | 🔼 | — | — | 见 `docs/prd/PRD.md`（草案） |
 
 ## ID 迁移映射
 

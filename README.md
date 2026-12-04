@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.0
+version: 1.1
 status: active
 frozen: false
 ---
@@ -34,7 +34,7 @@ Actora 是面向 AI Agent 的开源多链市场与执行平台：Agent 以链上
 cd actora-gateway
 cp .env.example .env
 npm ci
-for f in db/migrations/*.sql; do psql "$DATABASE_URL" -f "$f"; done
+for f in db/migrations/*/*.sql; do psql "$DATABASE_URL" -f "$f"; done
 npm run dev
 ```
 
