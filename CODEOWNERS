@@ -1,0 +1,15 @@
+# Actora 代码归属（与 OWNERS.md 保持一致）
+# 模块唯一负责组：actora 组（@sftgroup）
+
+* @sftgroup
+
+/actora-contracts/ @sftgroup
+/actora-gateway/ @sftgroup
+/actora-web/ @sftgroup
+/actora-sdk/ @sftgroup
+/actora-mcp/ @sftgroup
+/actora-examples/ @sftgroup
+
+/docs/ @sftgroup
+/examples/ @sftgroup
+/.gitlab/ @sftgroup

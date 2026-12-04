@@ -1,0 +1,128 @@
+# Actora CI —— v2.4 八阶段
+# 合并门槛 = lint(1) + build(2) + unit(3) + docs(4) + security(6)
+# 制品与镜像不可变；禁止 latest；环境提升不重建。
+
+stages: [lint, build, unit, docs, integration, security, package, deploy]
+
+variables:
+  CI_REGISTRY: harbor.intra.example.com
+  NODE_VERSION: "22"
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+
+default:
+  image: node:22-bookworm
+  cache:
+    key: "$CI_COMMIT_REF_SLUG"
+    paths:
+      - .npm/
+
+# 1) lint
+lint:
+  stage: lint
+  script:
+    - npm ci --prefix actora-gateway
+    - npm ci --prefix actora-web
+    - npm ci --prefix actora-sdk
+    - npm ci --prefix actora-mcp
+    - npm ci --prefix actora-examples
+    - npm run typecheck --prefix actora-gateway
+    - npm run lint --prefix actora-web
+    - npm run typecheck --prefix actora-sdk
+    - npm run typecheck --prefix actora-mcp
+    - npm run typecheck --prefix actora-examples
+
+# 2) build
+build:
+  stage: build
+  script:
+    - npm ci --prefix actora-gateway
+    - npm ci --prefix actora-web
+    - npm ci --prefix actora-sdk
+    - npm ci --prefix actora-mcp
+    - npm run build --prefix actora-gateway
+    - npm run build --prefix actora-web
+    - npm run build --prefix actora-sdk
+    - npm run build --prefix actora-mcp
+
+# 3) unit
+unit:
+  stage: unit
+  script:
+    - npm ci --prefix actora-gateway
+    - npm ci --prefix actora-web
+    - npm ci --prefix actora-sdk
+    - npm ci --prefix actora-mcp
+    - npm test --prefix actora-gateway
+    - npm test --prefix actora-web
+    - npm test --prefix actora-sdk
+    - npm test --prefix actora-mcp
+
+# 4) docs
+docs:
+  stage: docs
+  script:
+    - test "$(grep -c '✅' TASKLIST.md || true)" = "0"
+    - grep -q '^| Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |$' TASKLIST.md
+    - grep -q '^| Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |$' TASKLIST-ARCHIVE-2026.md
+    - grep -q '^| 里程碑 | 模块 | 负责组 | 计划 | 实际 | 状态 | 说明 |$' PROGRESS.md
+    - test "$(grep -cE '\| (done|dropped) \|' TASKLIST-ARCHIVE-2026.md || true)" -ge 1
+    - test -f README.md
+    - test -f INDEX.md
+    - test -f OWNERS.md
+    - test -f CODEOWNERS
+    - test -f PROGRESS.md
+    - test -f DEPLOY.md
+    - test -f docs/api/actora-gateway.openapi.yaml
+    - test -f docs/data-model.md
+    - test -f .gitlab/merge_request_templates/default.md
+
+# 5) integration / e2e
+integration:
+  stage: integration
+  script:
+    - npm ci --prefix actora-examples
+    - npm ci --prefix actora-examples/e2e
+    - npm run typecheck --prefix actora-examples
+    - npm run e2e:ui-audit --prefix actora-examples
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+      when: manual
+      allow_failure: true
+
+# 6) security
+security:
+  stage: security
+  image: zricethezav/gitleaks:latest
+  script:
+    - gitleaks detect --source . --no-git --redact --exit-code 1
+
+# 7) package —— 仅 tag 触发；版本不可变
+package:
+  stage: package
+  script:
+    - test -n "$CI_COMMIT_TAG"
+    - tar -czf "gateway-${CI_COMMIT_SHORT_SHA}.tgz" actora-gateway/dist actora-gateway/package.json actora-gateway/package-lock.json actora-gateway/ecosystem.config.js actora-gateway/db
+    - docker build -t "$CI_REGISTRY/actora/gateway:${CI_COMMIT_SHA}" .
+    - docker push "$CI_REGISTRY/actora/gateway:${CI_COMMIT_SHA}"
+  artifacts:
+    paths:
+      - gateway-*.tgz
+    expire_in: never
+  rules:
+    - if: $CI_COMMIT_TAG
+
+# 8) deploy —— 仅 tag 触发，手工放行；提升不重建
+deploy:
+  stage: deploy
+  environment:
+    name: production
+    url: https://actora.codes
+  script:
+    - test -n "$CI_COMMIT_TAG"
+    - ssh -o BatchMode=yes pocketx-prod 'cd /home/ubuntu/Actora && git fetch --all && git checkout main && git pull --ff-only'
+    - ssh -o BatchMode=yes pocketx-prod 'cd /home/ubuntu/Actora && python3 gateway/deploy/gw_deploy.py --app gateway --from-artifact'
+    - ssh -o BatchMode=yes pocketx-prod 'curl -fsS http://127.0.0.1:3090/api/v1/health'
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
