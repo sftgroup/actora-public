@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-05
-version: 2.9
+version: 3.0
 status: active
 frozen: false
 ---
