@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 2.1
+version: 2.2
 status: active
 frozen: true
 ---
@@ -25,6 +25,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-GW-109 | gateway | actora 组 | 告警阈值校准与值班演练 | M3 可观测性与值班就绪 | done | 2026-12-04 | 桌面演练+生产只读核查 + 部署后复测（生产 `99fb76cdf`），记录 `docs/runbook/drill-2026-12-04.md` v1.1；四项数值阈值不变（5xx 5%/20、60s、syncLag 24h、去重 300s）；复测通过：`/metrics` 503 可观测、requestId/traceparent 串联、`[metrics]` 窗口行；后续 GW-114（单元 `/readyz`）、GW-115（告警去重键）转 Backlog |
 | ACTORA-GW-108 | gateway | actora 组 | 全入口 access-log 与 request-id 透传（#186） | M3 可观测性与值班就绪 | done | 2026-12-04 | PR #299（`a308bae6`）；生产 `99fb76cdf` 回归：`X-Request-Id` 回显/缺失生成 UUID，access log 覆盖 u0/u3，`[metrics]` 60s 窗口行含 requests/4xx/5xx/upstream_unavailable/contract_version，U3 代理失败行含 `ts_utc`/`requestId`，502/`UPSTREAM_UNAVAILABLE` 语义不变 |
 | ACTORA-GW-107 | gateway | actora 组 | pino 结构化日志与 OTel 追踪（#186） | M3 可观测性与值班就绪 | done | 2026-12-04 | PR #298（`9b008d52`）；生产 `99fb76cdf` 回归：access log 为 pino JSON（service/pid/requestId/traceId/spanId/unit），入站 `traceparent` 复用 traceId 并新建 spanId，缺失时生成 trace；未配 `OTEL_EXPORTER_OTLP_ENDPOINT` 时追踪按设计静默关闭 |
 | ACTORA-GW-113 | gateway | actora 组 | OpenAPI 公开口径与覆盖补齐（/internal 拆分、fiat/payments/agents） | M4 公开契约与发布 | done | 2026-12-04 | PR #301（`e82dba7c`）公开 15 路径 / 内部 53 路径双文档，`openapi.internal.json` 不对外，双提交物漂移门禁；PR #302（`63a5a815`）修正 agents 列表响应与分页参数 |

@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 2.1
+version: 2.2
 status: active
 frozen: false
 ---
@@ -22,16 +22,12 @@ frozen: false
 | ACTORA-GW-105 | gateway | actora 组 | GitHub token 切换 fine-grained 只读 | ⏳ | 🔺 | — | 📅 2026-12-23 | 到期前完成，写入两处 `.env.deploy` |
 | ACTORA-GW-106 | gateway | actora 组 | 解除 Keel 配额与 syncLag 阻塞（#193） | ⛔ | 🔼 | — | 📅 2026-12-20 | 外部依赖 #192/#240 |
 
-## M3 可观测性与值班就绪
-
-| Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
-|---------|------|--------|------|------|--------|------|---------|------|
-| ACTORA-GW-109 | gateway | actora 组 | 告警阈值校准与值班演练 | 🔄 | 🔽 | ACTORA-GW-107 | 📅 2026-12-31 | 2026-12-04 桌面演练+生产只读核查完成，记录见 `docs/runbook/drill-2026-12-04.md`；生产已部署 `99fb76cdf`，待复测 |
-
 ## Backlog
 
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
+| ACTORA-GW-114 | gateway | actora 组 | 拆分单元补齐 `/readyz` 探针（g2/g3/g5） | ⬜ | 🔽 | — | — | 来自 GW-109 演练后续动作 #2；现网旧制品 404 |
+| ACTORA-GW-115 | gateway | actora 组 | 统一 `chain_sync_stale` 告警去重键 | ⬜ | 🔽 | — | — | 来自 GW-109 演练后续动作 #3；health/system 双源重复推送 |
 | ACTORA-GW-111 | gateway | actora 组 | 压测与容量基线（#194） | ⬜ | 🔽 | — | — | 待 owner 授权 |
 | ACTORA-WEB-102 | web | actora 组 | 前端错误上报与性能监控 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-CTR-102 | contracts | actora 组 | 合约监控与 owner 变更告警 | ⬜ | 🔽 | — | — | 待排期 |
