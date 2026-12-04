@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.5
+version: 1.6
 status: active
 frozen: false
 ---
@@ -34,7 +34,6 @@ frozen: false
 
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
-| ACTORA-GW-110 | gateway | actora 组 | 维护 OpenAPI 3.1 契约与错误码表 | ⏳ | 🔼 | ACTORA-GW-101 | 📅 2027-01-10 | 新增端点同 MR 更新 |
 | ACTORA-GW-113 | gateway | actora 组 | OpenAPI 公开口径与覆盖补齐（/internal 拆分、fiat/payments/agents） | ⏳ | 🔼 | — | 📅 2027-01-15 | 公网 spec 62 路径，公开仅 9；内部 53 待决策 |
 | ACTORA-SDK-102 | sdk | actora 组 | SDK 0.27.x 兼容与弃用公告 | ⏳ | 🔽 | — | 📅 2027-01-15 | npm 版本不可变 |
 | ACTORA-MCP-102 | mcp | actora 组 | MCP 版本协商与工具变更登记 | ⏳ | 🔽 | — | 📅 2027-01-15 | 52/43/9 工具数变更需登记 |
