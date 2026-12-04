@@ -58,6 +58,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-WEB-104 | web | actora 组 | PRD 评审与定稿 | M5 审计与安全收口 | done | 2026-12-04 | PRD v1.0 定稿（`docs/prd/PRD.md`）：四项开放问题评审通过（指标首版基线、信誉沿用 ERC-8004 反馈模型、MCP 读写分级按 MCP-103 现状、多链 BSC 主 ETH/Base 待验证）；修正 MCP 工具数 53/44/9 与 FR-17 admin 契约指向；INDEX/README 同步解除「草案」标注 |
 | ACTORA-WEB-103 | web | actora 组 | 多语言文档站同步 | M5 审计与安全收口 | done | 2026-12-04 | PR #321（`1a37d5ee`）：`/docs/sdk`、`/docs/mcp` 页头/来源说明/SDK·MCP 标签抽为客户端组件 `DocsPageHeader`（`useTranslation`），随站点语言切换 en/zh-Hant/zh-CN；正文仍服务端实时渲染仓库英文 README；typecheck/lint/build 通过 |
 | ACTORA-WEB-111 | web | actora 组 | 前端钱包依赖栈预发/生产回归（#114） | M5 审计与安全收口 | done | 2026-12-04 | PR #311（`ff89315e`）：`viem ^2.58.10` 消除 ws 高危传导，audit 12→10；生产 BUILD_ID `1796387932024` 实测 viem 2.58.10、双实例 200、部署期 5xx=0；余 10 high 均为 zod 上游（`@reown/appkit-wallet` 钉 zod 3.22.4），#114 保持 OPEN 待上游升级 + 人工钱包回归 |
 | ACTORA-WEB-110 | web | actora 组 | 断连/锁定登录提示三语文案（#287） | M5 审计与安全收口 | done | 2026-12-04 | PR #310（`aa52ba0b`）：方案 A 维持断连清 token、仅优化提示；`sandbox.signIn` 三语文案（未连接或已锁定→连接/解锁并登录）与测试断言；生产 BUILD_ID `1796387932024` 双实例 200、部署期 5xx=0，无头回归 en/zh 文案命中；#287 关闭 |

@@ -63,7 +63,7 @@ npm run dev
 - 组织与归属：[OWNERS.md](OWNERS.md)、[CODEOWNERS](CODEOWNERS)
 - 部署与回滚：[DEPLOY.md](DEPLOY.md) 与 `docs/modules/<module>/DEPLOY.md`
 - 架构与数据：[架构总览](docs/architecture/overview.md)、[数据模型](docs/data-model.md)
-- 产品定位与需求：[PRD（草案）](docs/prd/PRD.md)
+- 产品定位与需求：[PRD](docs/prd/PRD.md)
 - 跨模块契约：[web→gateway](docs/integration/web-to-gateway.md)、[sdk→gateway](docs/integration/sdk-to-gateway.md)、[mcp→gateway](docs/integration/mcp-to-gateway.md)、[gateway→contracts](docs/integration/gateway-to-contracts.md)
 - 值班手册：[健康异常](docs/runbook/gateway-health.md)、[限流 429](docs/runbook/rate-limit.md)、[链 RPC 异常](docs/runbook/chain-rpc.md)、[发布回滚](docs/runbook/deploy-rollback.md)
 - 决策记录：[ADR 0001 公开镜像与私有主仓](docs/adr/0001-public-mirror-private-main.md)

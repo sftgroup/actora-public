@@ -4,15 +4,15 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 0.2
-status: draft
+version: 1.0
+status: active
 frozen: false
 ---
 
-# Actora 产品需求文档（PRD・草案）
+# Actora 产品需求文档（PRD）
 
-> 状态：**草案（draft）**，待评审定稿（跟踪：TASKLIST `ACTORA-WEB-104`）。
-> 依据：`README.md`、`docs/architecture/overview.md`、`docs/api/actora-gateway.openapi.yaml` 及现有代码归纳；标注「待确认」处需产品/负责人拍板，本文不虚构量化指标。
+> 状态：**已定稿（v1.0）**，2026-12-04 评审通过（跟踪：TASKLIST `ACTORA-WEB-104`，评审决策见 §8）。
+> 依据：`README.md`、`docs/architecture/overview.md`、`docs/api/actora-gateway.openapi.yaml` 及现有代码归纳；本文不虚构量化指标。
 
 ## 1. 产品定位
 
@@ -59,7 +59,7 @@ Actora 是**面向开发者的 Agent 开发与链上信任基础设施**：围�
 | 编号 | 需求 | 说明 | 关联 |
 | --- | --- | --- | --- |
 | FR-01 | 客户端 SDK | 认证、会话、支付、订阅、MCP 等能力封装 | `@actora/sdk` |
-| FR-02 | MCP 接入 | 三端点工具面：`/mcp`(52) / `/mcp/platform`(43) / `/mcp/tenant`(9) | `docs/mcp` |
+| FR-02 | MCP 接入 | 三端点工具面：`/mcp`(53) / `/mcp/platform`(44) / `/mcp/tenant`(9)，读写标注纳入工具清单快照门禁 | `docs/mcp` |
 | FR-03 | 统一接口 | REST + JSON-RPC 执行入口，OpenAPI 契约 | `/api/v1/*`、`/rpc` |
 | FR-04 | 沙箱与试用 | 开发期隔离运行、测试与试用链接 | `/api/v1/sandbox`、`/trial` |
 | FR-05 | 可运行示例 | 链上读取、建计划、BYOK 会话、MCP dApp 等 | `actora-examples` |
@@ -94,7 +94,7 @@ Actora 是**面向开发者的 Agent 开发与链上信任基础设施**：围�
 | 编号 | 需求 | 说明 | 关联 |
 | --- | --- | --- | --- |
 | FR-16 | 文档与契约 | 必选 + 条件必选文档、OpenAPI、runbook | `docs/` |
-| FR-17 | 入驻申请 | 开发者/合作方申请与准入 | `/api/v1/admin/*`（内部） |
+| FR-17 | 入驻申请 | 开发者/合作方申请与准入 | `/api/v1/admin/*`（内部；契约见 `gateway/openapi.admin.json`，不对外服务） |
 | FR-18 | 控制台 | 开发者查看运行、订阅、收入与信誉 | `actora-web` |
 
 ## 6. 非功能需求
@@ -102,7 +102,7 @@ Actora 是**面向开发者的 Agent 开发与链上信任基础设施**：围�
 | 维度 | 要求 |
 | --- | --- |
 | 安全 | 令牌鉴权、Host 白名单、限流、危险 URL 拒绝、密钥不入日志 |
-| 可观测 | 健康检查、结构化日志、request-id 透传、告警（待确认阈值） |
+| 可观测 | 健康检查、结构化日志、request-id 透传、告警（阈值与去重键已在 M3 落地） |
 | 多链 | 以 `addresses.json` 为单一地址源，支持已部署网络 |
 | 可用性 | 健康检查 200/503 语义；限流 429 带 `Retry-After` |
 | 可扩展 | 工具面按端点分层（全量/平台/租户），新增能力可登记、可发现 |
@@ -116,15 +116,16 @@ Actora 是**面向开发者的 Agent 开发与链上信任基础设施**：围�
 | M2 网关安全收口 | fiat 接口鉴权（#182）、token 轮换、对账（#185）、公网契约（#195） |
 | M3 可观测性与值班就绪 | pino/OTel、access-log/request-id、告警演练（#186） |
 | M4 公开契约与发布 | OpenAPI 维护、不可变制品、SDK/MCP 版本与弃用 |
+| M5 审计与安全收口 | 安全、可观测与契约残余项收口（在办） |
 
-## 8. 开放问题（待确认）
+## 8. 评审决策（v1.0，2026-12-04）
 
-- [ ] 开发者关键指标：接入转化、首个 Agent 上线时长、调用成功率的目标值。
-- [ ] 链上信誉的评分维度与权重（调用量、成功率、结算、投诉等）。
-- [ ] MCP 工具面的读写分级与租户配额策略细则。
-- [ ] 多链扩展的优先级与目标网络。
+- **开发者关键指标**：采用首版基线——调用成功率 ≥ 99.5%、首个 Agent 上线 ≤ 30 分钟；接入转化暂不设数值（缺埋点），随数据校准。
+- **链上信誉**：沿用 ERC-8004 反馈模型（ReputationRegistry 的客户端反馈 `value` / `tag1` / `tag2`，禁止自评），平台不做自定义加权；展示层按反馈条数与均值聚合。
+- **MCP 读写分级与配额**：按 MCP-103 现状定稿（读写标注已纳入工具清单快照门禁，工具面 53 / 44 / 9）；租户配额沿用租户套餐，不新增细则。
+- **多链优先级**：生产以 BSC 为主；Ethereum / Base 合约已部署，列为下一阶段验证网络，不承诺上线时间。
 
-## 9. 验收标准（草案）
+## 9. 验收标准（v1.0）
 
 - 开发者可依据文档与示例完成「接入 → 沙箱调试 → 注册身份 → 上线被调用」主链路。
 - Agent 上线后调用与结算可写入链上声誉，并可查询到可验证信誉。

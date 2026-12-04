@@ -40,7 +40,7 @@ frozen: false
 | gateway→contracts 契约 | [docs/integration/gateway-to-contracts.md](docs/integration/gateway-to-contracts.md) | 网关 / 合约 | actora 组 | 随合约变更 | 2026-12-04 |
 | 数据模型 | [docs/data-model.md](docs/data-model.md) | 开发 / 运维 | actora 组 | 随迁移变更 | 2026-12-04 |
 | 架构总览 | [docs/architecture/overview.md](docs/architecture/overview.md) | 所有人 | actora 组 | 随架构变更 | 2026-12-04 |
-| 产品需求（PRD・草案） | [docs/prd/PRD.md](docs/prd/PRD.md) | 产品 / 开发 | actora 组 | 随需求变更 | 2026-12-04 |
+| 产品需求（PRD v1.0） | [docs/prd/PRD.md](docs/prd/PRD.md) | 产品 / 开发 | actora 组 | 随需求变更 | 2026-12-04 |
 | 值班：健康异常 | [docs/runbook/gateway-health.md](docs/runbook/gateway-health.md) | 运维 / 值班 | actora 组 | 随服务变更 | 2026-12-04 |
 | 值班：限流 429 | [docs/runbook/rate-limit.md](docs/runbook/rate-limit.md) | 运维 / 值班 | actora 组 | 随策略变更 | 2026-12-04 |
 | 值班：链 RPC 异常 | [docs/runbook/chain-rpc.md](docs/runbook/chain-rpc.md) | 运维 / 值班 | actora 组 | 随链路变更 | 2026-12-04 |
