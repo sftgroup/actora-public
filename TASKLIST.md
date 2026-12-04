@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 2.4
+version: 2.5
 status: active
 frozen: false
 ---
@@ -41,7 +41,6 @@ frozen: false
 
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
-| ACTORA-GW-114 | gateway | actora 组 | 拆分单元补齐 `/readyz` 探针（g2/g3/g5） | ⬜ | 🔽 | — | — | 来自 GW-109 演练后续动作 #2；现网旧制品 404 |
 | ACTORA-GW-111 | gateway | actora 组 | 压测与容量基线（#194） | ⬜ | 🔽 | — | — | 待 owner 授权 |
 | ACTORA-WEB-102 | web | actora 组 | 前端错误上报与性能监控 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-CTR-102 | contracts | actora 组 | 合约监控与 owner 变更告警 | ⬜ | 🔽 | — | — | 待排期 |
