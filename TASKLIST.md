@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-05
-version: 3.1
+version: 3.2
 status: active
 frozen: false
 ---
@@ -31,7 +31,7 @@ frozen: false
 |---------|------|--------|------|------|--------|------|---------|------|
 | ACTORA-CTR-102 | contracts | actora 组 | 合约监控与 owner 变更告警 | ⏸ | 🔽 | — | — | 待排期 |
 | ACTORA-MCP-105 | mcp | actora 组 | MCP 客户端目录上架跟进 | ⬜ | 🔽 | — | — | 官方 Registry / Smithery / mcp.so / Glama / PulseMCP；材料就绪，待组织权限与站点账号 |
-| ACTORA-GW-136 | gateway | actora 组 | 公开镜像独立发布链路补齐 | ⏸ | 🔽 | — | — | 见 `PUBLISH_UNIT_PLAN.md` §11：公开仓仅只读镜像，独立发布未闭环，需产品级决策（产物+部署契约 / 上游回流） |
+| ACTORA-GW-136 | gateway | actora 组 | 公开镜像独立发布链路补齐 | 🔄 | 🔽 | — | — | 定案路线 a（公开构件 + 私有部署件）：公开仓新增 `release-artifact.yml` 产出同规格 `gateway-<sha12>.tgz`（校验 ARTIFACT.json，不部署/无 Secret），部署件与凭据留私有主仓；见 `PUBLISH_UNIT_PLAN.md` §13 |
 
 ## ID 迁移映射
 
