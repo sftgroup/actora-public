@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.3
+version: 1.4
 status: active
 frozen: false
 ---
@@ -19,6 +19,7 @@ frozen: false
 |------|------|------|--------|----------|----------|
 | 项目门面 | [README.md](README.md) | 所有人 | actora 组 | 低 | 2026-12-04 |
 | 文档索引 | [INDEX.md](INDEX.md) | 所有人 | actora 组 | 每次新增文档 | 2026-12-04 |
+| docs 子索引 | [docs/README.md](docs/README.md) | 项目内 / 开发 | actora 组 | 随目录变更 | 2026-12-04 |
 | 组织与归属 | [OWNERS.md](OWNERS.md) | 项目内 | actora 组 | 组织变更时 | 2026-12-04 |
 | 代码归属 | [CODEOWNERS](CODEOWNERS) | 项目内 | actora 组 | 组织变更时 | 2026-12-04 |
 | 任务清单（在办） | [TASKLIST.md](TASKLIST.md) | 项目内 | actora 组 | 每日 | 2026-12-04 |
