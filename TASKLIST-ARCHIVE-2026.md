@@ -87,6 +87,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-MCP-103 | mcp | actora 组 | MCP 工具级读写标注审计 | M5 审计与安全收口 | done | 2026-12-04 | PR #318（`dae90b3e`）：53 工具 32 只读 / 21 写入 / 10 destructive 与执行层逐 handler 核对一致；`mcpToolInventory().annotations` 纳入 `gateway/mcp-tools.snapshot.json` 漂移门禁；审计矩阵 `docs/MCP_TOOL_ANNOTATIONS.md`；CI 16/16 |
 | ACTORA-MCP-104 | mcp | actora 组 | MCP 契约与功能缺陷修复（#187） | M5 审计与安全收口 | done | 2026-12-03 | PR #233/#232/#236；生产 U3 `2db42f2d` 验收 200；issue 关闭 |
 | ACTORA-MCP-102 | mcp | actora 组 | MCP 版本协商与工具变更登记 | M4 公开契约与发布 | done | 2026-12-04 | PR #304（`dcae812b`）；`initialize` 协商（受支持回显/否则回落 `2024-11-05`），客户端校验并暴露 `protocolVersion`；`gateway/mcp-tools.snapshot.json` + `npm run mcp:inventory` 漂移门禁，工具数 53/44/9 |
 | ACTORA-MCP-101 | mcp | actora 组 | 补齐 MCP 工具清单与鉴权说明 | M1 文档规范切换 | done | 2026-12-04 | `docs/mcp/README.md` |
