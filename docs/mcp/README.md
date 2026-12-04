@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.0
+version: 1.1
 status: active
 frozen: false
 ---
@@ -15,17 +15,19 @@ frozen: false
 
 | 端点 | 工具数 | 面向 |
 | --- | --- | --- |
-| `/mcp` | 52 | 平台全量 |
-| `/mcp/platform` | 43 | 平台管理面 |
+| `/mcp` | 53 | 平台全量 |
+| `/mcp/platform` | 44 | 平台管理面 |
 | `/mcp/tenant` | 9 | 租户面 |
+
+工具增减属于契约变更：网关提交物 `gateway/mcp-tools.snapshot.json` 为登记物（`npm run mcp:inventory` 生成，CI 漂移门禁），本表需与工具变更在同一 MR 更新。
 
 ## 2. 握手
 
 | 项 | 值 |
 | --- | --- |
 | protocolVersion | `2024-11-05` |
-| serverInfo.name | `actora-platform` |
-| serverInfo.version | `0.2.0` |
+| serverInfo.name | `actora-platform`（`/mcp`=`actora-gateway`，`/mcp/tenant`=`actora-tenant`） |
+| serverInfo.version | `0.2.2` |
 
 ## 3. 安装与配置
 
@@ -52,7 +54,9 @@ export ACTORA_TOKEN=<bearer-token>
 
 ## 7. 版本协商
 
-- 升级 MCP 协议需保持 `initialize` 向后兼容。
+- `initialize` 以客户端 `params.protocolVersion` 协商：受支持则回显，否则回落最新支持版本（当前 `2024-11-05`）。
+- 客户端应校验 `result.protocolVersion`：`@actora/mcp` 在握手后暴露 `client.protocolVersion`，遇到不支持的版本直接抛错。
+- 升级 MCP 协议需保持 `initialize` 向后兼容；新增版本时服务端按上述规则协商。
 - gateway 与 mcp 包版本对应见 `docs/modules/mcp/DEPLOY.md`。
 
 ## 8. 安全
