@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.1
+version: 1.2
 status: active
 frozen: false
 ---
@@ -45,6 +45,7 @@ frozen: false
 | 值班：限流 429 | [docs/runbook/rate-limit.md](docs/runbook/rate-limit.md) | 运维 / 值班 | actora 组 | 随策略变更 | 2026-12-04 |
 | 值班：链 RPC 异常 | [docs/runbook/chain-rpc.md](docs/runbook/chain-rpc.md) | 运维 / 值班 | actora 组 | 随链路变更 | 2026-12-04 |
 | 值班：发布回滚 | [docs/runbook/deploy-rollback.md](docs/runbook/deploy-rollback.md) | 运维 / 值班 | actora 组 | 随部署变更 | 2026-12-04 |
+| 值班：演练记录 2026-12-04 | [docs/runbook/drill-2026-12-04.md](docs/runbook/drill-2026-12-04.md) | 运维 / 值班 | actora 组 | 每次演练 | 2026-12-04 |
 | SDK 文档 | [docs/sdk/README.md](docs/sdk/README.md) | 外部调用 / SDK 维护 | actora 组 | 随版本 | 2026-12-04 |
 | MCP 文档 | [docs/mcp/README.md](docs/mcp/README.md) | 外部调用 / MCP 维护 | actora 组 | 随版本 | 2026-12-04 |
 | ADR 0001 公开镜像 | [docs/adr/0001-public-mirror-private-main.md](docs/adr/0001-public-mirror-private-main.md) | 所有人 | actora 组 | 冻结 | 2026-12-04 |

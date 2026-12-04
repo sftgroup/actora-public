@@ -18,21 +18,27 @@ frozen: false
 
 ## 判断
 
-1. 确认当前制品版本：
+1. 确认当前制品版本（按发布单元，路径恒定）：
    ```bash
-   readlink gateway/.deploy/gateway/current
+   for app in gateway u3 g2 g3 g4 g5; do
+     printf '%-8s -> ' "$app"
+     readlink -f gateway/.deploy/$app/current
+   done
    ```
-2. 查看健康与日志：`/api/v1/health`、`gateway/logs/{out,err}.log`。
+2. 查看健康与日志：`/api/v1/health`（壳）/ `/health`（单元）、`gateway/logs/{out,err}.log`。
 3. 判断是制品问题还是配置/数据问题。
+4. 回滚前确认 `current` 的上一快照存在：`ls -1 gateway/.deploy/<app>/releases`。
 
 ## 操作
 
-### gateway 回滚
+### gateway / 拆分单元回滚
 
 ```bash
-python3 gw_deploy.py --app gateway --rollback
-pm2 restart actora-gateway
+python3 gateway/deploy/gw_deploy.py --app gateway --rollback   # 主站壳
+python3 gateway/deploy/gw_deploy.py --app g2 --rollback        # 单元：u3/u1/u2/g2/g3/g4/g5 同理
 ```
+
+`--app` 只切换并重启目标 app，不动其它发布单元；`current` 为固定软链路径，重启后新进程重新解析。
 
 ### web 回滚
 
@@ -55,7 +61,9 @@ npm dist-tag add @actora/mcp@<prev> latest
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3090/api/v1/health   # 200
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3093/health         # 200
 curl -s -o /dev/null -w '%{http_code}\n' https://actora.codes/                 # 200
+readlink -f gateway/.deploy/gateway/current                                    # 指向回滚后的 release
 ```
 
 - MCP：`tools/list` 数量符合预期（52/43/9）。
