@@ -127,10 +127,15 @@ paths:
                   subscriptions:
                     type: array
                     items: { $ref: '#/components/schemas/FiatSubscription' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: 订阅不存在或无归属权限
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
 
   /api/v1/fiat/status:
     get:
@@ -147,7 +152,7 @@ paths:
         - name: agentId
           in: query
           required: true
-          schema: { type: string }
+          schema: { type: integer }
       responses:
         '200':
           description: 状态
@@ -155,10 +160,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/FiatStatus'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: 订阅不存在或无归属权限
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
 
   /api/v1/payments/info:
     get:
@@ -171,11 +181,24 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [rails, x402, stablecoin, chains]
                 properties:
-                  rails: { type: array, items: { type: string } }
-                  x402: { type: boolean }
-                  stablecoin: { type: array, items: { type: string } }
-                  chains: { type: array, items: { type: string } }
+                  rails:
+                    type: object
+                    description: 各支付轨可用性（fiat / chain / x402 / stablecoin / mpp）
+                    additionalProperties: true
+                  x402:
+                    type: object
+                    description: x402 配置（enabled、priceWei、payTo、network、chain；未启用仅 enabled=false）
+                    additionalProperties: true
+                  stablecoin:
+                    type: object
+                    description: 稳定币轨（enabled、asset、chain、entries[]；未启用仅 enabled=false）
+                    additionalProperties: true
+                  chains:
+                    type: object
+                    description: 当前 x402 链（chain、chainId）
+                    additionalProperties: true
 
   /api/v1/payments/quote:
     get:
@@ -208,7 +231,36 @@ paths:
   /api/v1/agents:
     get:
       tags: [agents]
-      summary: Agent 列表
+      summary: Agent 列表（分页，默认按 id 倒序）
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1 }
+        - name: pageSize
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 100 }
+        - name: chain
+          in: query
+          required: false
+          schema: { type: string }
+        - name: source
+          in: query
+          required: false
+          schema: { type: string }
+        - name: category
+          in: query
+          required: false
+          schema: { type: string }
+        - name: activeOnly
+          in: query
+          required: false
+          schema: { type: boolean }
+        - name: sort
+          in: query
+          required: false
+          schema: { type: string, enum: [reputation] }
       responses:
         '200':
           description: 列表
@@ -216,30 +268,40 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [agents, total, page, pageSize]
                 properties:
-                  items:
+                  agents:
                     type: array
                     items: { $ref: '#/components/schemas/Agent' }
+                  total: { type: integer }
+                  page: { type: integer }
+                  pageSize: { type: integer }
   /api/v1/agents/{id}/call:
     post:
       tags: [agents]
-      summary: 调用 Agent
+      summary: 调用 Agent（未支付时返回 402 挑战）
       parameters:
         - name: id
           in: path
           required: true
-          schema: { type: string }
+          schema: { type: integer }
       requestBody:
         required: true
         content:
           application/json:
-            schema: { type: object }
+            schema:
+              type: object
+              properties:
+                message: { type: string, minLength: 1 }
+                input: { type: string, minLength: 1 }
       responses:
         '200':
           description: 调用结果
           content:
             application/json:
-              schema: { type: object }
+              schema: { type: object, additionalProperties: true }
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '402':
           description: 需支付
           content:
@@ -325,23 +387,33 @@ components:
         is_new: { type: boolean }
     FiatSubscription:
       type: object
+      description: fiat_subscriptions 表行（snake_case，直接投影）
       properties:
-        subscriber: { type: string }
-        agentId: { type: string }
+        id: { type: integer }
+        agent_id: { type: integer }
+        plan_id: { type: string }
+        provider: { type: string }
+        provider_sub_id: { type: [string, 'null'] }
         status: { type: string }
-        planId: { type: string }
-        currentPeriodEnd: { type: string, format: date-time }
+        currency: { type: string }
+        amount_cents: { type: integer }
+        period: { type: string }
+        starts_at: { type: string, format: date-time }
+        expires_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
     FiatStatus:
       type: object
+      required: [subscriber, agentId, active, subscription]
       properties:
         subscriber: { type: string }
-        agentId: { type: string }
+        agentId: { type: integer }
         active: { type: boolean }
-        subscription: { $ref: '#/components/schemas/FiatSubscription' }
+        subscription:
+          oneOf:
+            - $ref: '#/components/schemas/FiatSubscription'
+            - type: 'null'
     Agent:
       type: object
-      properties:
-        id: { type: string }
-        name: { type: string }
-        owner: { type: string }
-        status: { type: string }
+      description: agents 表行（snake_case，随索引器字段演进，保持开放）
+      additionalProperties: true
