@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.9
+version: 2.0
 status: active
 frozen: true
 ---
@@ -69,6 +69,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-EX-102 | examples | actora 组 | 示例随 SDK/MCP 版本回归 | M4 公开契约与发布 | done | 2026-12-04 | PR #305（`99fb76cd`）；依赖标注对齐 SDK 0.27.2 / MCP 0.2.3；公开镜像 `actora-examples` `d4a3557` 补齐 quarter 周期注释、README 工具数 53/44，`npm ci && npm run typecheck` 与 CI 通过 |
 | ACTORA-EX-101 | examples | actora 组 | 建立示例索引并核对可运行脚本 | M1 文档规范切换 | done | 2026-12-04 | `examples/README.md` |
 | ACTORA-EX-002 | examples | actora 组 | 升级 `@actora/sdk` 0.27.2 / `@actora/mcp` 0.2.3 | M4 公开契约与发布 | done | 2026-11-29 | `b4ad3e2` |
 | ACTORA-EX-001 | examples | actora 组 | 初始化 SDK/MCP 示例与 E2E 脚本 | M4 公开契约与发布 | done | 2026-11-04 | `5c4003c` |
