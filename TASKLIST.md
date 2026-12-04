@@ -3,8 +3,8 @@ doc: tasklist
 project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
-updated: 2026-12-04
-version: 2.6
+updated: 2026-12-05
+version: 2.7
 status: active
 frozen: false
 ---
@@ -19,7 +19,6 @@ frozen: false
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
 | ACTORA-GW-104 | gateway | actora 组 | B3 生产四口径对账（#185） | ⏳ | 🔼 | — | 📅 2026-12-12 | 台账 111，含 202/301/302/401/601 |
-| ACTORA-GW-105 | gateway | actora 组 | GitHub token 切换 fine-grained 只读 | ⏳ | 🔺 | — | 📅 2026-12-23 | 到期前完成，写入两处 `.env.deploy` |
 | ACTORA-GW-106 | gateway | actora 组 | 解除 Keel 配额与 syncLag 阻塞（#193） | ⛔ | 🔼 | — | 📅 2026-12-20 | 外部依赖 #192/#240 |
 
 ## M5 审计与安全收口

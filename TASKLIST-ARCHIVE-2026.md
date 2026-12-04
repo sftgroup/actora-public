@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-05
-version: 2.6
+version: 2.7
 status: active
 frozen: true
 ---
@@ -25,6 +25,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-GW-105 | gateway | actora 组 | GitHub token 切换 fine-grained 只读 | M2 网关安全收口 | done | 2026-12-05 | owner 确认部署侧已完成 fine-grained 只读 token 切换并关闭；token 仅存于私有部署环境，不入库、不记录凭据 |
 | ACTORA-GW-137 | gateway | actora 组 | 备份 / WAL 归档失败监控接入（#185 后续） | M5 审计与安全收口 | done | 2026-12-05 | PR #323（`1cd450b7`）：新增 `backup_health.sh`（每小时）检查最新基备存在/年龄 26h/sha256、`backup.log` 末行 FATAL、`pg_stat_archiver` 滞后 30min 与 `last_failed_time > last_archived_time`；异常推送飞书（复用 `gateway/.env`，正常→异常、持续 6h 重推、恢复通知），支持 `--dry-run`/`--test-alert`；生产已安装 `/home/ubuntu/backups/bin`（ubuntu:ubuntu 750，修正原 root:root 750 导致 ubuntu cron 无法执行）并加 cron `15 * * * *`，首跑 `OK archiver_lag=167s`、飞书签名验证 `code:0`；#185 保持 OPEN（B3 由 GW-104 跟进） |
 | ACTORA-GW-138 | gateway | actora 组 | PITR 异地副本预留（PITR_OFFSITE） | M5 审计与安全收口 | done | 2026-12-05 | PR #323（`1cd450b7`）：`pg_full_backup.sh` 读取 `/home/ubuntu/backups/pitr_offsite.env` 的 `PITR_OFFSITE`（模板 `offsite.env.example`），基备 + WAL 双 rsync；生产已建空配置文件（留空=不启用，无异地目标与凭据），配置目标并为 root 配置 SSH 免密后即生效，无需改 cron |
 | ACTORA-GW-129 | gateway | actora 组 | PITR 备份增强与完整恢复演练（#185 后续） | M5 审计与安全收口 | done | 2026-12-04 | PR #322（`42356354`）：WAL 归档迁出 PGDATA 到宿主机 `/home/ubuntu/backups/wal_archive`（bind mount，容器重建约 20s）；`archive_timeout` 60s→300s；新增 `pg_full_backup.sh`（`pg_basebackup -Fp -Xs` + `pg_verifybackup` + sha256，保留 2 份，按最旧基备 START WAL 调 `pg_archivecleanup`，预留 `PITR_OFFSITE`）与 `pitr_drill.py`（基备 + WAL 恢复到临时容器，目标时间/全量回放，表计数比对后清理）；WAL 1157 段/19G→4 段/17M、磁盘 57G/19G→39G/37G；时间点恢复目标 16:00:50+00 通过（`redo done 50/BC002F10`、timeline 2、计数一致），无目标模式复跑通过；异地副本与备份失败监控为遗留项 |

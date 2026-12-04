@@ -3,8 +3,8 @@ doc: progress
 project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
-updated: 2026-12-04
-version: 2.5
+updated: 2026-12-05
+version: 2.7
 status: active
 frozen: false
 ---
