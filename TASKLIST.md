@@ -38,7 +38,6 @@ frozen: false
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
 | ACTORA-CTR-102 | contracts | actora 组 | 合约监控与 owner 变更告警 | ⬜ | 🔽 | — | — | 待排期 |
-| ACTORA-SDK-103 | sdk | actora 组 | 生成式 API 参考接入 CI | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-MCP-103 | mcp | actora 组 | MCP 工具级读写标注审计 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-EX-103 | examples | actora 组 | 增加自建市场最小示例 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-GW-112 | gateway | actora 组 | OpenAPI 覆盖 admin 与 internal 路由 | ⬜ | 🔽 | — | — | 待排期 |

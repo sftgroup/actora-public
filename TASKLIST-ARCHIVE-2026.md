@@ -73,6 +73,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-SDK-103 | sdk | actora 组 | 生成式 API 参考接入 CI | M5 审计与安全收口 | done | 2026-12-04 | PR #313（`83ddae9f`）：TypeDoc（typedoc-plugin-markdown）生成 `sdk/docs/api/` 26 文件（模块策略，确定性可复现）；`docs:api`/`docs:api:check` 脚本；CI sdk job build 后漂移门禁（源码改动未同步文档即失败）；`sdk/README.md`、`docs/INDEX.md` 登记入口 |
 | ACTORA-SDK-105 | sdk | actora 组 | SDK 依赖治理余项（#188） | M5 审计与安全收口 | done | 2026-12-04 | PR #308（`f57898ef`）：devDeps wagmi 2→3、vitest 2→4、viem/overrides 升 `^2.58.8`；dev-only audit 15 high/3 critical→0（移除 465 依赖）；peer 放宽 `^2.0.0 \|\| ^3.0.0`；覆盖门禁按 vitest4 口径重设（st36/br32/fn39/ln37）；`UPGRADE.md` 记私有仓 provenance 限制；#188 关闭 |
 | ACTORA-SDK-104 | sdk | actora 组 | SDK 依赖与契约治理主体（#188） | M5 审计与安全收口 | done | 2026-12-03 | PR #234/#253/#260；余项见 SDK-105 |
 | ACTORA-SDK-102 | sdk | actora 组 | SDK 0.27.x 兼容与弃用公告 | M4 公开契约与发布 | done | 2026-12-04 | PR #303（`1a59fa42`）；`sdk/UPGRADE.md` 支持线 0.27.x、`<0.25.0` 弃用、旧登录格式兼容期；`docs/sdk/README.md`、`docs/integration/sdk-to-gateway.md` 同步 |
