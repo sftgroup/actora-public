@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.1
+version: 1.2
 status: active
 frozen: false
 ---
@@ -53,7 +53,7 @@ frozen: false
 | ACTORA-EX-103 | examples | actora 组 | 增加自建市场最小示例 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-GW-112 | gateway | actora 组 | OpenAPI 覆盖 admin 与 internal 路由 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-WEB-103 | web | actora 组 | 多语言文档站同步 | ⬜ | 🔽 | — | — | 待排期 |
-| ACTORA-WEB-104 | web | actora 组 | PRD 草案评审与定稿 | ⬜ | 🔼 | — | — | 见 `docs/prd/PRD.md`（草案） |
+| ACTORA-WEB-104 | web | actora 组 | PRD 评审与定稿 | ⬜ | 🔼 | — | — | PRD v0.2（开发者优先定位）待评审；见 `docs/prd/PRD.md` |
 
 ## ID 迁移映射
 
