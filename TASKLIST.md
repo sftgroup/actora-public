@@ -38,7 +38,6 @@ frozen: false
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
 | ACTORA-CTR-102 | contracts | actora 组 | 合约监控与 owner 变更告警 | ⬜ | 🔽 | — | — | 待排期 |
-| ACTORA-GW-112 | gateway | actora 组 | OpenAPI 覆盖 admin 与 internal 路由 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-WEB-103 | web | actora 组 | 多语言文档站同步 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-WEB-104 | web | actora 组 | PRD 评审与定稿 | ⬜ | 🔼 | — | — | PRD v0.2（开发者优先定位）待评审；见 `docs/prd/PRD.md` |
 | ACTORA-GW-129 | gateway | actora 组 | PITR 备份增强与完整恢复演练（#185 后续） | ⬜ | 🔽 | — | — | WAL 迁独立卷/对象存储 + 异地副本 + 保留清理；完整时间点恢复演练 |

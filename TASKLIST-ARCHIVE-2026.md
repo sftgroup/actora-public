@@ -25,6 +25,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-GW-112 | gateway | actora 组 | OpenAPI 覆盖 admin 与 internal 路由 | M5 审计与安全收口 | done | 2026-12-04 | PR #320（`74ef0726`）：新增 `shared/contracts/admin-endpoints.ts`（35 条：G1×19 / G3×1 / G4×15）与 `gateway/openapi.admin.json`；`buildAdminOpenApiDocument()` 逐条声明 `adminKeyAuth`（X-Admin-Key / Bearer）；`openapi:gen` 三产物 + 快照漂移门禁；`openapi.test.ts` 锁定注册表双向一致与公开文档不含 admin；`docs/INTERNAL_API.md` §11 增管理契约口径 |
 | ACTORA-GW-116 | gateway | actora 组 | 越权/SSRF/鉴权加固（#182） | M5 审计与安全收口 | done | 2026-12-04 | PR #203/#205/#206/#207/#208/#209/#215/#280，余 fiat 鉴权由 GW-102（#294）收口；生产 `dd676109` 回归：伪造 Host 403、auth 90 次 60×401+30×429、12 类危险 URL 全拒 fetch=0；issue 关闭 |
 | ACTORA-GW-118 | gateway | actora 组 | 可观测性 C1/O1/O2：健康分层/系统告警/admin 审计（#186） | M3 可观测性与值班就绪 | done | 2026-12-04 | PR #197/#267；生产 `dd676109` 回归 `platform.chain_sync_stale`（lag 463h>24h）、`admin_audit_log` 落 2 行无密钥；余日志/追踪见 GW-107/108 |
 | ACTORA-GW-126 | gateway | actora 组 | main 直推追溯 + PR/DCO/部署来源门禁（#284） | M5 审计与安全收口 | done | 2026-12-04 | PR #286：`main-push-guard.yml` + `deploy/verify_source.py`；token 落盘两处 `.env.deploy`（0600）；残留 `-6/-7` 清理；issue 关闭 |
