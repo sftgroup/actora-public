@@ -57,6 +57,8 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-WEB-111 | web | actora 组 | 前端钱包依赖栈预发/生产回归（#114） | M5 审计与安全收口 | done | 2026-12-04 | PR #311（`ff89315e`）：`viem ^2.58.10` 消除 ws 高危传导，audit 12→10；生产 BUILD_ID `1796387932024` 实测 viem 2.58.10、双实例 200、部署期 5xx=0；余 10 high 均为 zod 上游（`@reown/appkit-wallet` 钉 zod 3.22.4），#114 保持 OPEN 待上游升级 + 人工钱包回归 |
+| ACTORA-WEB-110 | web | actora 组 | 断连/锁定登录提示三语文案（#287） | M5 审计与安全收口 | done | 2026-12-04 | PR #310（`aa52ba0b`）：方案 A 维持断连清 token、仅优化提示；`sandbox.signIn` 三语文案（未连接或已锁定→连接/解锁并登录）与测试断言；生产 BUILD_ID `1796387932024` 双实例 200、部署期 5xx=0，无头回归 en/zh 文案命中；#287 关闭 |
 | ACTORA-WEB-102 | web | actora 组 | 前端错误上报与性能监控 | M3 可观测性与值班就绪 | done | 2026-12-04 | PR #307（`e7f5bcd3`）：同源 `/telemetry` 采集错误 + Web Vitals（LCP/CLS/FCP/TTFB），去查询串、同错 3 次上限、单会话 60 条、DNT 可关闭；生产前端 BUILD_ID `1796385414947`（双实例 `current-3100/3101`，部署期 5xx=0）回归：合法 204 / 坏 JSON 400 / 跨域 403、首页 200，`[web-telemetry]` 结构化日志落盘 |
 | ACTORA-WEB-108 | web | actora 组 | 前端会话/密钥治理与可用性修复（#183） | M5 审计与安全收口 | done | 2026-12-03 | PR #200/#261；生产 `c14c5a2b` / release `1796300791833-*` 回归通过；issue 关闭 |
 | ACTORA-WEB-109 | web | actora 组 | 前端钱包/链依赖栈安全治理（#114） | M5 审计与安全收口 | done | 2026-12-03 | audit 34→10（P0/P2/P3 修复已合入 main）；余发布回归见 WEB-111 |
@@ -71,6 +73,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-SDK-105 | sdk | actora 组 | SDK 依赖治理余项（#188） | M5 审计与安全收口 | done | 2026-12-04 | PR #308（`f57898ef`）：devDeps wagmi 2→3、vitest 2→4、viem/overrides 升 `^2.58.8`；dev-only audit 15 high/3 critical→0（移除 465 依赖）；peer 放宽 `^2.0.0 \|\| ^3.0.0`；覆盖门禁按 vitest4 口径重设（st36/br32/fn39/ln37）；`UPGRADE.md` 记私有仓 provenance 限制；#188 关闭 |
 | ACTORA-SDK-104 | sdk | actora 组 | SDK 依赖与契约治理主体（#188） | M5 审计与安全收口 | done | 2026-12-03 | PR #234/#253/#260；余项见 SDK-105 |
 | ACTORA-SDK-102 | sdk | actora 组 | SDK 0.27.x 兼容与弃用公告 | M4 公开契约与发布 | done | 2026-12-04 | PR #303（`1a59fa42`）；`sdk/UPGRADE.md` 支持线 0.27.x、`<0.25.0` 弃用、旧登录格式兼容期；`docs/sdk/README.md`、`docs/integration/sdk-to-gateway.md` 同步 |
 | ACTORA-SDK-101 | sdk | actora 组 | 补齐 SDK 版本矩阵与弃用策略 | M1 文档规范切换 | done | 2026-12-04 | `docs/sdk/README.md` |
@@ -91,6 +94,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-EX-105 | examples | actora 组 | 文档一致性余项（#190） | M5 审计与安全收口 | done | 2026-12-04 | PR #309（`ab2bdcf0`）：清理 e2e.yml 移除后残留（`DEPLOYMENT.md`、`test-cases-consumer-journeys.md`），`docs/PROGRESS.md` 同步 #183 关闭 / #185 PITR+PgBouncer 落地；历史 changelog 不改写；#190 关闭 |
 | ACTORA-EX-104 | examples | actora 组 | 一致性收尾主体：examples/e2e/env（#190） | M5 审计与安全收口 | done | 2026-12-03 | PR #211/#212/#282；余项见 EX-105 |
 | ACTORA-EX-102 | examples | actora 组 | 示例随 SDK/MCP 版本回归 | M4 公开契约与发布 | done | 2026-12-04 | PR #305（`99fb76cd`）；依赖标注对齐 SDK 0.27.2 / MCP 0.2.3；公开镜像 `actora-examples` `d4a3557` 补齐 quarter 周期注释、README 工具数 53/44，`npm ci && npm run typecheck` 与 CI 通过 |
 | ACTORA-EX-101 | examples | actora 组 | 建立示例索引并核对可运行脚本 | M1 文档规范切换 | done | 2026-12-04 | `examples/README.md` |
