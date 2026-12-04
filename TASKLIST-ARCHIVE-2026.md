@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 2.2
+version: 2.3
 status: active
 frozen: true
 ---
@@ -25,6 +25,17 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-GW-116 | gateway | actora 组 | 越权/SSRF/鉴权加固（#182） | M5 审计与安全收口 | done | 2026-12-04 | PR #203/#205/#206/#207/#208/#209/#215/#280，余 fiat 鉴权由 GW-102（#294）收口；生产 `dd676109` 回归：伪造 Host 403、auth 90 次 60×401+30×429、12 类危险 URL 全拒 fetch=0；issue 关闭 |
+| ACTORA-GW-118 | gateway | actora 组 | 可观测性 C1/O1/O2：健康分层/系统告警/admin 审计（#186） | M3 可观测性与值班就绪 | done | 2026-12-04 | PR #197/#267；生产 `dd676109` 回归 `platform.chain_sync_stale`（lag 463h>24h）、`admin_audit_log` 落 2 行无密钥；余日志/追踪见 GW-107/108 |
+| ACTORA-GW-126 | gateway | actora 组 | main 直推追溯 + PR/DCO/部署来源门禁（#284） | M5 审计与安全收口 | done | 2026-12-04 | PR #286：`main-push-guard.yml` + `deploy/verify_source.py`；token 落盘两处 `.env.deploy`（0600）；残留 `-6/-7` 清理；issue 关闭 |
+| ACTORA-GW-117 | gateway | actora 组 | 迁移与数据可靠性 B1/B2/B4/B5 + PITR/PgBouncer 生产落地（#185） | M5 审计与安全收口 | done | 2026-12-03 | PR #265/#266/#274；`archive_mode=on`（WAL 33 段）、PgBouncer `:6432`、每日 03:30 备份 cron；B3 四口径对账见 GW-104（issue 未关） |
+| ACTORA-GW-120 | gateway | actora 组 | 分组独立部署补口（#191） | M5 审计与安全收口 | done | 2026-12-03 | PR #229/#230：`gw_deploy.py --only <group>`、ecosystem 分组、frontend/deploy 迁移、单元边界 §14；issue 关闭 |
+| ACTORA-GW-121 | gateway | actora 组 | 对外可用性加固门禁 1/2（#192） | M5 审计与安全收口 | done | 2026-12-03 | PR #231/#238/#239/#241/#242；门禁 3 `/readyz` 待 GW-106/GW-127 |
+| ACTORA-GW-122 | gateway | actora 组 | 完整性验证 a/b/d/e/f + D7 集成用例入 CI（#194） | M5 审计与安全收口 | done | 2026-12-03 | PR #201/#210/#225/#221/#220/#224/#222；c 压测见 GW-111 |
+| ACTORA-GW-123 | gateway | actora 组 | API 契约 C4/D6：OpenAPI 快照与显式 any 收敛（#195） | M5 审计与安全收口 | done | 2026-12-03 | PR #259：7 个 zod schema、`publicPaths()` 纳入 OpenAPI、漂移门禁、`any` 172→82；余项见 GW-128 |
+| ACTORA-GW-124 | gateway | actora 组 | D7 webhook 未来时间戳边界加固 + 时钟核查（#244） | M5 审计与安全收口 | done | 2026-12-03 | PR #254（`TOLERANCE+30`）；`actora-146-1` offset −42.5ms 正常；issue 关闭 |
+| ACTORA-GW-125 | gateway | actora 组 | D7 migration-chain 5s 超时 flake 修复（#262） | M5 审计与安全收口 | done | 2026-12-03 | PR #263/#269，5 用例显式 30s；issue 关闭 |
+| ACTORA-GW-119 | gateway | actora 组 | 服务端依赖漏洞修复（#189） | M5 审计与安全收口 | done | 2026-11-30 | PR #196（conversation `proxy-addr` critical / `body-parser` high）；issue 关闭 |
 | ACTORA-GW-109 | gateway | actora 组 | 告警阈值校准与值班演练 | M3 可观测性与值班就绪 | done | 2026-12-04 | 桌面演练+生产只读核查 + 部署后复测（生产 `99fb76cdf`），记录 `docs/runbook/drill-2026-12-04.md` v1.1；四项数值阈值不变（5xx 5%/20、60s、syncLag 24h、去重 300s）；复测通过：`/metrics` 503 可观测、requestId/traceparent 串联、`[metrics]` 窗口行；后续 GW-114（单元 `/readyz`）、GW-115（告警去重键）转 Backlog |
 | ACTORA-GW-108 | gateway | actora 组 | 全入口 access-log 与 request-id 透传（#186） | M3 可观测性与值班就绪 | done | 2026-12-04 | PR #299（`a308bae6`）；生产 `99fb76cdf` 回归：`X-Request-Id` 回显/缺失生成 UUID，access log 覆盖 u0/u3，`[metrics]` 60s 窗口行含 requests/4xx/5xx/upstream_unavailable/contract_version，U3 代理失败行含 `ts_utc`/`requestId`，502/`UPSTREAM_UNAVAILABLE` 语义不变 |
 | ACTORA-GW-107 | gateway | actora 组 | pino 结构化日志与 OTel 追踪（#186） | M3 可观测性与值班就绪 | done | 2026-12-04 | PR #298（`9b008d52`）；生产 `99fb76cdf` 回归：access log 为 pino JSON（service/pid/requestId/traceId/spanId/unit），入站 `traceparent` 复用 traceId 并新建 spanId，缺失时生成 trace；未配 `OTEL_EXPORTER_OTLP_ENDPOINT` 时追踪按设计静默关闭 |
@@ -43,6 +54,8 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-WEB-108 | web | actora 组 | 前端会话/密钥治理与可用性修复（#183） | M5 审计与安全收口 | done | 2026-12-03 | PR #200/#261；生产 `c14c5a2b` / release `1796300791833-*` 回归通过；issue 关闭 |
+| ACTORA-WEB-109 | web | actora 组 | 前端钱包/链依赖栈安全治理（#114） | M5 审计与安全收口 | done | 2026-12-03 | audit 34→10（P0/P2/P3 修复已合入 main）；余发布回归见 WEB-111 |
 | ACTORA-WEB-107 | web | actora 组 | 前端滚动部署加固：探针启动超时与摘除窗口 502 | M4 公开契约与发布 | done | 2026-12-04 | PR #296（`9943a2c5`）+ #297（`e3f241d9`）：探针改哨兵读取、实例间隔 2s→7s（覆盖 nginx fail_timeout=5s）；生产 `1796371054820` 探针 44 次 5xx=0 |
 | ACTORA-WEB-106 | web | actora 组 | 模块 README 表述统一（市场→开发者/目录） | M1 文档规范切换 | done | 2026-12-04 | contracts `3a93ec2`、web `20a40cd`、sdk `80a5063`、mcp `2519821`、examples `326a527` |
 | ACTORA-WEB-105 | web | actora 组 | 产品定位与文档术语修正（开发者优先/技能目录） | M1 文档规范切换 | done | 2026-12-04 | README、PRD、架构、用户手册、data-model |
@@ -54,6 +67,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-SDK-104 | sdk | actora 组 | SDK 依赖与契约治理主体（#188） | M5 审计与安全收口 | done | 2026-12-03 | PR #234/#253/#260；余项见 SDK-105 |
 | ACTORA-SDK-102 | sdk | actora 组 | SDK 0.27.x 兼容与弃用公告 | M4 公开契约与发布 | done | 2026-12-04 | PR #303（`1a59fa42`）；`sdk/UPGRADE.md` 支持线 0.27.x、`<0.25.0` 弃用、旧登录格式兼容期；`docs/sdk/README.md`、`docs/integration/sdk-to-gateway.md` 同步 |
 | ACTORA-SDK-101 | sdk | actora 组 | 补齐 SDK 版本矩阵与弃用策略 | M1 文档规范切换 | done | 2026-12-04 | `docs/sdk/README.md` |
 | ACTORA-SDK-002 | sdk | actora 组 | 标注公开镜像与 npm 发布归属私有主仓 | M4 公开契约与发布 | done | 2026-11-29 | `e4e1be5`/`43849bf` |
@@ -63,6 +77,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-MCP-104 | mcp | actora 组 | MCP 契约与功能缺陷修复（#187） | M5 审计与安全收口 | done | 2026-12-03 | PR #233/#232/#236；生产 U3 `2db42f2d` 验收 200；issue 关闭 |
 | ACTORA-MCP-102 | mcp | actora 组 | MCP 版本协商与工具变更登记 | M4 公开契约与发布 | done | 2026-12-04 | PR #304（`dcae812b`）；`initialize` 协商（受支持回显/否则回落 `2024-11-05`），客户端校验并暴露 `protocolVersion`；`gateway/mcp-tools.snapshot.json` + `npm run mcp:inventory` 漂移门禁，工具数 53/44/9 |
 | ACTORA-MCP-101 | mcp | actora 组 | 补齐 MCP 工具清单与鉴权说明 | M1 文档规范切换 | done | 2026-12-04 | `docs/mcp/README.md` |
 | ACTORA-MCP-002 | mcp | actora 组 | 标注公开镜像与 npm 发布归属私有主仓 | M4 公开契约与发布 | done | 2026-11-29 | `1740440`/`c99188a` |
@@ -72,6 +87,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-EX-104 | examples | actora 组 | 一致性收尾主体：examples/e2e/env（#190） | M5 审计与安全收口 | done | 2026-12-03 | PR #211/#212/#282；余项见 EX-105 |
 | ACTORA-EX-102 | examples | actora 组 | 示例随 SDK/MCP 版本回归 | M4 公开契约与发布 | done | 2026-12-04 | PR #305（`99fb76cd`）；依赖标注对齐 SDK 0.27.2 / MCP 0.2.3；公开镜像 `actora-examples` `d4a3557` 补齐 quarter 周期注释、README 工具数 53/44，`npm ci && npm run typecheck` 与 CI 通过 |
 | ACTORA-EX-101 | examples | actora 组 | 建立示例索引并核对可运行脚本 | M1 文档规范切换 | done | 2026-12-04 | `examples/README.md` |
 | ACTORA-EX-002 | examples | actora 组 | 升级 `@actora/sdk` 0.27.2 / `@actora/mcp` 0.2.3 | M4 公开契约与发布 | done | 2026-11-29 | `b4ad3e2` |
