@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 2.4
+version: 2.5
 status: active
 frozen: false
 ---
@@ -50,7 +50,7 @@ frozen: false
 | ACTORA-EX-103 | examples | actora 组 | 增加自建市场最小示例 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-GW-112 | gateway | actora 组 | OpenAPI 覆盖 admin 与 internal 路由 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-WEB-103 | web | actora 组 | 多语言文档站同步 | ⬜ | 🔽 | — | — | 待排期 |
-| ACTORA-WEB-104 | web | actora 组 | PRD 评审与定稿 | ⬜ | 🔼 | — | — | PRD v0.2（开发者优先定位）待评审；见 `docs/prd/PRD.md` |
+| ACTORA-WEB-104 | web | actora 组 | PRD 评审与定稿 | ⬜ | 🔼 | — | — | 按 SPEC v2.6 §4.7 完成统一 PRD 11 段重排（v0.3，status draft）；补齐 README-INTERNAL.md、docs/business/commercial-overview.md 并登记 INDEX；待评审通过后转 active 并在第 11 段记录结论 |
 | ACTORA-GW-128 | gateway | actora 组 | 显式 any 收敛与 lint/gitleaks 基线维护（#195 余项） | ⬜ | 🔽 | — | — | 余 82 处 any；lint/gitleaks 基线维护 |
 | ACTORA-GW-129 | gateway | actora 组 | PITR 备份增强与完整恢复演练（#185 后续） | ⬜ | 🔽 | — | — | WAL 迁独立卷/对象存储 + 异地副本 + 保留清理；完整时间点恢复演练 |
 | ACTORA-GW-130 | gateway | actora 组 | 部署脚本三问题（#240） | ⬜ | 🔽 | — | — | errors.ts 假阳性、探针后台进程致 paramiko 超时、缺双实例变量误删 release |
