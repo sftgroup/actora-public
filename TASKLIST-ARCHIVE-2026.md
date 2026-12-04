@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.5
+version: 1.6
 status: active
 frozen: true
 ---
@@ -38,6 +38,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-WEB-107 | web | actora 组 | 前端滚动部署加固：探针启动超时与摘除窗口 502 | M4 公开契约与发布 | done | 2026-12-04 | PR #296（`9943a2c5`）+ #297（`e3f241d9`）：探针改哨兵读取、实例间隔 2s→7s（覆盖 nginx fail_timeout=5s）；生产 `1796371054820` 探针 44 次 5xx=0 |
 | ACTORA-WEB-106 | web | actora 组 | 模块 README 表述统一（市场→开发者/目录） | M1 文档规范切换 | done | 2026-12-04 | contracts `3a93ec2`、web `20a40cd`、sdk `80a5063`、mcp `2519821`、examples `326a527` |
 | ACTORA-WEB-105 | web | actora 组 | 产品定位与文档术语修正（开发者优先/技能目录） | M1 文档规范切换 | done | 2026-12-04 | README、PRD、架构、用户手册、data-model |
 | ACTORA-WEB-101 | web | actora 组 | 补齐前端部署与回滚说明 | M1 文档规范切换 | done | 2026-12-04 | `docs/modules/web/DEPLOY.md` |
