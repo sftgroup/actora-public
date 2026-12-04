@@ -18,7 +18,6 @@ frozen: false
 
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
-| ACTORA-CTR-103 | contracts | actora 组 | 合约安全修复新部署、数据迁移与地址切换（#184） | ⏸ | 🔼 | — | — | 代码修复 #255/#281 已合；需新部署 + 迁移 + gateway 地址/扫描起始块切换 + 回滚 runbook；待 G8 方案与 owner 授权，验证走生产正式网 |
 | ACTORA-GW-127 | gateway | actora 组 | LB `/readyz` 探针切回复测（#240 ①） | ⏳ | 🔼 | ACTORA-GW-106 | — | nginx 探针已指向 `/readyz`；② `.next` 滚动零 5xx 已由 WEB-107 归档 |
 | ACTORA-GW-132 | gateway | actora 组 | D11 独立收款地址灰度恢复（#193） | ⏸ | 🔼 | — | — | D1–D10 代码完成，`DEPOSIT_ADDRESSES_ENABLED` 默认关；待 D0 Keel WaaS 书面答复与 ERC-20 归集 gas 方案 |
 | ACTORA-GW-133 | gateway | actora 组 | 真实链上小额付款冒烟（#193） | ⏸ | 🔼 | — | — | BSC/ETH/Base 测试钱包余额 0；订阅/订单核销与扣费链路未验 |
@@ -29,7 +28,6 @@ frozen: false
 
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
-| ACTORA-CTR-102 | contracts | actora 组 | 合约监控与 owner 变更告警 | ⏸ | 🔽 | — | — | 待排期 |
 | ACTORA-MCP-105 | mcp | actora 组 | MCP 客户端目录上架跟进 | ⬜ | 🔽 | — | — | 官方 Registry / Smithery / mcp.so / Glama / PulseMCP；材料就绪，待组织权限与站点账号 |
 | ACTORA-GW-136 | gateway | actora 组 | 公开镜像独立发布链路补齐 | 🔄 | 🔽 | — | — | 定案路线 a（公开构件 + 私有部署件）：公开仓新增 `release-artifact.yml` 产出同规格 `gateway-<sha12>.tgz`（校验 ARTIFACT.json，不部署/无 Secret），部署件与凭据留私有主仓；见 `PUBLISH_UNIT_PLAN.md` §13 |
 

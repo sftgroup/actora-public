@@ -17,6 +17,8 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-CTR-103 | contracts | actora 组 | 合约安全修复新部署、数据迁移与地址切换（#184） | M5 审计与安全收口 | done | 2026-12-05 | PR #329（`38048f83`）：BSC/Base 部署 SubscriptionManager/ConfigurationRegistry 付费层，Base 3 计划 + 1 订阅迁移，地址/扫描块切换，生产六单元重启验证；A2A 按 #281 修复版重新部署 BSC `0xAD03…bbDb`（block 137441173）/ Base `0x0F74…B823`（block 66124298），owner 转冷钱包 `0xFab6…EF0a`，旧实例零数据无需迁移，ETH 跳过；gateway/SDK/地址表/文档已切换，worker 游标正常推进；仓库配置/地址变更待收口 PR 合并，#184 待关 |
+| ACTORA-CTR-102 | contracts | actora 组 | 合约监控与 owner 变更告警 | M5 审计与安全收口 | done | 2026-12-04 | PR #327（`67f47ec2`）：三链平台合约治理面监控（owner/admin/pause/代理升级），合并 poller（约 1 次 `eth_getLogs`/分钟）、游标 `contract-admin`、`sendAlert` 6h 去重；9 个单测通过；issue 已关闭 |
 | ACTORA-CTR-101 | contracts | actora 组 | 补齐合约部署与地址轮换说明 | M1 文档规范切换 | done | 2026-12-04 | `CONTRACTS.md`、`docs/modules/contracts/DEPLOY.md` |
 | ACTORA-CTR-002 | contracts | actora 组 | 公开镜像拆分、自托管 runner 加固、移除 legacy 合约 | M4 公开契约与发布 | done | 2026-11-29 | `671f925`/`3d9928c`/`4200117` |
 | ACTORA-CTR-001 | contracts | actora 组 | 补齐 OSS 基础文档（NOTICE/CONTRIBUTING/TRADEMARK/CODEOWNERS/DCO） | M1 文档规范切换 | done | 2026-11-04 | `665b2d8` |
