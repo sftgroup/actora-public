@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.0
+version: 1.1
 status: active
 frozen: false
 ---
@@ -29,7 +29,7 @@ agents 1 ── N fiat_subscriptions（按 agent_id 关联）
 
 x402_payments（tx_hash 幂等）── 校验后计入 x402_balances（address 主键）
 
-skills（市场工具，publisher + name 唯一）
+skills（技能目录，publisher + name 唯一）
 ```
 
 ## 二、平台租户与计费
@@ -207,7 +207,7 @@ skills（市场工具，publisher + name 唯一）
 | `oauth_refresh_tokens` | `token_hash`、`family_id`、`expires_at`、`revoked_at` | 轮换 + 整族撤销 |
 | `oauth_revoked_jti` | `jti`、`expires_at` | access token 提前撤销黑名单 |
 
-## 六、技能市场
+## 六、技能目录
 
 ### skills
 
