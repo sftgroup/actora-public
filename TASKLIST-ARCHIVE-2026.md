@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-05
-version: 2.8
+version: 2.9
 status: active
 frozen: true
 ---
@@ -25,6 +25,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-GW-106 | gateway | actora 组 | 解除 Keel 配额与 syncLag 阻塞（#193） | M2 网关安全收口 | done | 2026-12-05 | Keel 免费发放 chain-rpc `rpc_100`（12,000,000 次，2026-12-05 01:25 CST 生效、有效期 1 年、key 不变）；三链 `eth_blockNumber` 恢复 200、近期无 429/`QUOTA_EXCEEDED`；旧游标积压经 owner 确认「无用户操作」后一次性推至各链 head-2（2026-12-05，bsc 137419750 / ethereum 26558308 / base 66076201），索引器自链头续跑（agent-transfer/reputation/a2a 等正常推进）；触发 `POST /api/v1/agents-sync` 刷新 `agents.synced_at`（23/23、owner 对账 27/0）；生产 `/readyz` 由 degraded(`chain_sync_stale`) 恢复 200（`chain=connected`、`syncLagHours≈0`、`reasons=[]`），解除 GW-127 前置阻塞；#193 其余子项（GW-132~135）不受影响 |
 | ACTORA-GW-131 | gateway | actora 组 | 匿名 task-result 自增 ID 枚举随访（#194 A3 Low） | M5 审计与安全收口 | done | 2026-12-05 | PR #324（`5457b1f9`）：匿名 `GET /task-result` 改 allowlist 投影（`task_id/agent_id/task_type/status/output_data/error_message/llm_model/tokens_used/processed_at/created_at/updated_at`），去 `input_data`/`tenant_id`/`payment_*`，新增列默认不外泄；本人（租户 UUID / 付款钱包匹配）仍返回全量 + `payments`；匿名 SSE 口径不变；回归 18/18、tsc 0、CI 16/16、生产 g3 已发版验证（2026-12-05 00:58 CST，匿名 :3092/:3090 响应已无 `tenant_id`，输出与鉴权路径不变）；残余「按 ID 盲猜 `output_data`」为 SDK a2a-daemon 匿名轮询所需（`publicReadLimiter` 120/min），接受风险；#194 已关闭（2026-12-05；审计台账 PR #325 `aad4b513`，c 压测由 GW-111 完成） |
 | ACTORA-GW-105 | gateway | actora 组 | GitHub token 切换 fine-grained 只读 | M2 网关安全收口 | done | 2026-12-05 | owner 确认部署侧已完成 fine-grained 只读 token 切换并关闭；token 仅存于私有部署环境，不入库、不记录凭据 |
 | ACTORA-GW-137 | gateway | actora 组 | 备份 / WAL 归档失败监控接入（#185 后续） | M5 审计与安全收口 | done | 2026-12-05 | PR #323（`1cd450b7`）：新增 `backup_health.sh`（每小时）检查最新基备存在/年龄 26h/sha256、`backup.log` 末行 FATAL、`pg_stat_archiver` 滞后 30min 与 `last_failed_time > last_archived_time`；异常推送飞书（复用 `gateway/.env`，正常→异常、持续 6h 重推、恢复通知），支持 `--dry-run`/`--test-alert`；生产已安装 `/home/ubuntu/backups/bin`（ubuntu:ubuntu 750，修正原 root:root 750 导致 ubuntu cron 无法执行）并加 cron `15 * * * *`，首跑 `OK archiver_lag=167s`、飞书签名验证 `code:0`；#185 保持 OPEN（B3 由 GW-104 跟进） |
