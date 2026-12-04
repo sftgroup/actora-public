@@ -51,6 +51,7 @@ frozen: true
 | ACTORA-GW-005 | gateway | actora 组 | 平台代收 Agent 订阅法币 | M2 网关安全收口 | dropped | — | 废弃：改为发布者自备收款链接（`payment_link_url`） |
 | ACTORA-GW-115 | gateway | actora 组 | 统一链同步滞后告警去重键，消除双源重复推送 | M5 审计与安全收口 | done | 2026-12-04 | PR #306（`f179e41e0`）；health 就绪探针与 system-alerts 巡检共用 `platform:chain_sync_stale` 去重键，health 侧限定主实例；生产 `f179e41e0` 复测：同一滞后态由修复前 3 条（双 worker health ×2 + system ×1）降为 1 条，system 源首轮被共享键静默抑制，约 8min 无重复 |
 | ACTORA-GW-114 | gateway | actora 组 | 拆分单元补齐 `/readyz` 探针（g2/g3/g5） | M3 可观测性与值班就绪 | done | 2026-12-04 | 源码自 #186 已含 `mountUnitProbes`（`/healthz|/livez` 存活、`/health|/readyz` 就绪）；按单元发版 g2(:3091)/g3(:3092)/g5(:3095) 到 `f179e41e0`（`gw_deploy.py --app g2/g3/g5`，源码重建）；生产复测 `/readyz` 404→200、`/healthz` 200，current 均指向 `f179e41e0`；u0 `/readyz` 503 属链同步滞后预期 |
+| ACTORA-GW-111 | gateway | actora 组 | 压测与容量基线（#194） | M3 可观测性与值班就绪 | done | 2026-12-04 | owner 授权生产只读：10 并发×60s 突发尝试 1790.5 rps，97.1% 429（限流绑定）；25 rps×60s 持续 1500/1500 全 200，整体 P95 21.5ms/P99 31.7ms；DB 连接峰值 15/100，pool 20/进程未排队；pm2 无重启、无 OOM；报告 `docs/runbook/capacity-baseline-2026-12-04.md`，结论回写 #194 |
 
 ## WEB
 
