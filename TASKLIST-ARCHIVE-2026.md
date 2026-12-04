@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.2
+version: 1.3
 status: active
 frozen: true
 ---
@@ -36,6 +36,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-WEB-106 | web | actora 组 | 模块 README 表述统一（市场→开发者/目录） | M1 文档规范切换 | done | 2026-12-04 | contracts `3a93ec2`、web `20a40cd`、sdk `80a5063`、mcp `2519821`、examples `326a527` |
 | ACTORA-WEB-105 | web | actora 组 | 产品定位与文档术语修正（开发者优先/技能目录） | M1 文档规范切换 | done | 2026-12-04 | README、PRD、架构、用户手册、data-model |
 | ACTORA-WEB-101 | web | actora 组 | 补齐前端部署与回滚说明 | M1 文档规范切换 | done | 2026-12-04 | `docs/modules/web/DEPLOY.md` |
 | ACTORA-WEB-002 | web | actora 组 | 补 build 阶段并标注部署仅在私有主仓 | M4 公开契约与发布 | done | 2026-11-29 | `f88a306`/`b0c8856` |
