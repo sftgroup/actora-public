@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.0
+version: 1.1
 status: active
 frozen: false
 ---
@@ -59,3 +59,7 @@ frozen: false
 - SDK 版本 `0.27.x` 对应 gateway `/api/v1`；SDK 语义化版本（MAJOR.MINOR.PATCH）。
 - 破坏性变更升 MAJOR，弃用先在 `UPGRADE.md` 标注一个 MINOR 周期。
 - 兼容以 `docs/api/actora-gateway.openapi.yaml` 为准；SDK 与 gateway 的联调回归见 `actora-examples/e2e`。
+- **支持线**：`0.27.x`（最新 0.27.2）；`< 0.25.0` 不再受支持（AA/按次 session API 已从网关删除）。
+- **弃用中**：旧登录消息格式 `actora:auth:<timestamp>:<nonce>` —— 网关仅在请求未带
+  `X-Auth-Version: 2` 时按旧格式验签；新接入必须使用 SIWE-lite。移除按破坏性变更公告。
+- **npm 不可变**：已发布版本不回溯修改，兼容修复通过新版本发布。
