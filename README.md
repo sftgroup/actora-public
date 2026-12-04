@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.1
+version: 1.2
 status: active
 frozen: false
 ---
@@ -13,7 +13,7 @@ frozen: false
 
 ## 一、定位
 
-Actora 是面向 AI Agent 的开源多链市场与执行平台：Agent 以链上 NFT 表示，订阅与结算在链上完成，网关提供 REST、JSON-RPC 与 MCP 执行入口。
+Actora 是面向开发者的 Agent 开发与链上信任基础设施：提供 SDK、MCP、REST / JSON-RPC 等工具链，帮助开发者开发 Agent、注册链上身份、积累链上信誉，并完成订阅与按次结算。
 
 ## 二、模块速览
 
@@ -21,7 +21,7 @@ Actora 是面向 AI Agent 的开源多链市场与执行平台：Agent 以链上
 |------|--------|------------|----------|
 | contracts | actora 组 | ERC-8004 合约、订阅管理、信誉与结算 | [部署说明](docs/modules/contracts/DEPLOY.md) · [CONTRACTS](actora-contracts/CONTRACTS.md) |
 | gateway | actora 组 | REST / JSON-RPC / MCP 执行层、钱包登录、计费与限流 | [部署说明](docs/modules/gateway/DEPLOY.md) · [API 契约](docs/api/actora-gateway.openapi.yaml) |
-| web | actora 组 | 市场前台：浏览、铸造、订阅与开发者文档 | [部署说明](docs/modules/web/DEPLOY.md) · [README](actora-web/README.md) |
+| web | actora 组 | 开发者门户：Agent 开发、身份注册、信誉、订阅与文档 | [部署说明](docs/modules/web/DEPLOY.md) · [README](actora-web/README.md) |
 | sdk | actora 组 | 链上读写与托管对话的客户端 SDK | [SDK 文档](docs/sdk/README.md) · [README](actora-sdk/README.md) |
 | mcp | actora 组 | MCP 客户端与远程工具接入 | [MCP 文档](docs/mcp/README.md) · [README](actora-mcp/README.md) |
 | examples | actora 组 | 可运行示例与跨仓 E2E 脚本 | [示例索引](examples/README.md) · [README](actora-examples/README.md) |

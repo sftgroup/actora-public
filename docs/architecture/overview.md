@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.0
+version: 1.1
 status: active
 frozen: false
 ---
@@ -36,7 +36,7 @@ frozen: false
 |------|------|----------|
 | contracts | Agent 身份、订阅、A2A、信誉、结算合约 | 链上 ABI / 事件 |
 | gateway | 钱包登录、Agent 运行时、计费、限流、链上索引、MCP 服务 | REST `/api/v1/*`、JSON-RPC `/mcp`、`/rpc`、`/bundler` |
-| web | 市场浏览、铸造、订阅、控制台与文档 | 浏览器页面 |
+| web | 开发者门户：浏览、铸造、身份/信誉、订阅、控制台与文档 | 浏览器页面 |
 | sdk | 链上读写与托管对话客户端 | npm `@actora/sdk` |
 | mcp | 远程 MCP 工具客户端 | npm `@actora/mcp` |
 | examples | 可运行示例与 E2E | 示例脚本 |

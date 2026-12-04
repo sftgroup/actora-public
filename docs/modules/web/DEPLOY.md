@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.0
+version: 1.1
 status: active
 frozen: false
 ---
@@ -61,7 +61,7 @@ curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3100/
 | 检查 | 命令 | 期望 |
 |------|------|------|
 | 首页 | `curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:3100/` | `200` |
-| 网关连通 | 浏览器打开市场页 | Agent 列表正常加载 |
+| 网关连通 | 浏览器打开门户首页 | Agent 列表正常加载 |
 | 静态资源 | `curl -I http://127.0.0.1:3100/_next/static/` | 非 5xx |
 
 ## 日志与监控

@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.0
+version: 1.1
 status: active
 frozen: false
 ---
@@ -21,7 +21,7 @@ frozen: false
 
 ## 2. 浏览与铸造
 
-- 在市场浏览 Agent 列表与详情。
+- 在开发者门户浏览 Agent 列表与详情。
 - 通过铸造流程创建自己的 Agent（链上身份 + 元数据），确认交易后等待同步。
 
 ## 3. 订阅
