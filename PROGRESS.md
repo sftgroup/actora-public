@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.4
+version: 1.5
 status: active
 frozen: false
 ---
@@ -14,6 +14,6 @@ frozen: false
 | 里程碑 | 模块 | 负责组 | 计划 | 实际 | 状态 | 说明 |
 |--------|------|--------|------|------|------|------|
 | M1 文档规范切换 | — | actora 组 | 2026-12-04 | 2026-12-04 | ✅ | 6 项文档任务 + 定位/术语修正（ACTORA-WEB-105/106）已归档，见归档卷 |
-| M2 网关安全收口 | gateway | actora 组 | 2026-12-23 | — | 🔄 | GW-103 公网 openapi 已上线并回归（PR #295）；GW-102 待部署 #294；token 轮换、#185 在办 |
+| M2 网关安全收口 | gateway | actora 组 | 2026-12-23 | — | 🔄 | GW-102/103 已归档（#294 生产 `615679108`，含 g4/前端；#295 公网 openapi）；token 轮换、#185 在办 |
 | M3 可观测性与值班就绪 | gateway | actora 组 | 2026-12-31 | — | ⏳ | 见 TASKLIST#ACTORA-GW-107；#186 日志/追踪/request-id |
 | M4 公开契约与发布 | — | actora 组 | 2027-01-15 | — | ⏳ | 见 TASKLIST#ACTORA-GW-110；OpenAPI、不可变制品、SDK/MCP 版本 |
