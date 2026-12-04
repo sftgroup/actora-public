@@ -58,6 +58,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-WEB-103 | web | actora 组 | 多语言文档站同步 | M5 审计与安全收口 | done | 2026-12-04 | PR #321（`1a37d5ee`）：`/docs/sdk`、`/docs/mcp` 页头/来源说明/SDK·MCP 标签抽为客户端组件 `DocsPageHeader`（`useTranslation`），随站点语言切换 en/zh-Hant/zh-CN；正文仍服务端实时渲染仓库英文 README；typecheck/lint/build 通过 |
 | ACTORA-WEB-111 | web | actora 组 | 前端钱包依赖栈预发/生产回归（#114） | M5 审计与安全收口 | done | 2026-12-04 | PR #311（`ff89315e`）：`viem ^2.58.10` 消除 ws 高危传导，audit 12→10；生产 BUILD_ID `1796387932024` 实测 viem 2.58.10、双实例 200、部署期 5xx=0；余 10 high 均为 zod 上游（`@reown/appkit-wallet` 钉 zod 3.22.4），#114 保持 OPEN 待上游升级 + 人工钱包回归 |
 | ACTORA-WEB-110 | web | actora 组 | 断连/锁定登录提示三语文案（#287） | M5 审计与安全收口 | done | 2026-12-04 | PR #310（`aa52ba0b`）：方案 A 维持断连清 token、仅优化提示；`sandbox.signIn` 三语文案（未连接或已锁定→连接/解锁并登录）与测试断言；生产 BUILD_ID `1796387932024` 双实例 200、部署期 5xx=0，无头回归 en/zh 文案命中；#287 关闭 |
 | ACTORA-WEB-102 | web | actora 组 | 前端错误上报与性能监控 | M3 可观测性与值班就绪 | done | 2026-12-04 | PR #307（`e7f5bcd3`）：同源 `/telemetry` 采集错误 + Web Vitals（LCP/CLS/FCP/TTFB），去查询串、同错 3 次上限、单会话 60 条、DNT 可关闭；生产前端 BUILD_ID `1796385414947`（双实例 `current-3100/3101`，部署期 5xx=0）回归：合法 204 / 坏 JSON 400 / 跨域 403、首页 200，`[web-telemetry]` 结构化日志落盘 |
