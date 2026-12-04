@@ -43,7 +43,6 @@ frozen: false
 | ACTORA-GW-112 | gateway | actora 组 | OpenAPI 覆盖 admin 与 internal 路由 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-WEB-103 | web | actora 组 | 多语言文档站同步 | ⬜ | 🔽 | — | — | 待排期 |
 | ACTORA-WEB-104 | web | actora 组 | PRD 评审与定稿 | ⬜ | 🔼 | — | — | PRD v0.2（开发者优先定位）待评审；见 `docs/prd/PRD.md` |
-| ACTORA-GW-128 | gateway | actora 组 | 显式 any 收敛与 lint/gitleaks 基线维护（#195 余项） | ⬜ | 🔽 | — | — | 余 82 处 any；lint/gitleaks 基线维护 |
 | ACTORA-GW-129 | gateway | actora 组 | PITR 备份增强与完整恢复演练（#185 后续） | ⬜ | 🔽 | — | — | WAL 迁独立卷/对象存储 + 异地副本 + 保留清理；完整时间点恢复演练 |
 | ACTORA-GW-131 | gateway | actora 组 | 匿名 task-result 自增 ID 枚举随访（#194 A3 Low） | ⬜ | 🔽 | — | — | 仅剩盲猜自增 ID |
 | ACTORA-MCP-105 | mcp | actora 组 | MCP 客户端目录上架跟进 | ⬜ | 🔽 | — | — | 官方 Registry / Smithery / mcp.so / Glama / PulseMCP；材料就绪，待组织权限与站点账号 |

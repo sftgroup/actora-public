@@ -73,6 +73,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-GW-128 | gateway | actora 组 | 显式 any 收敛与 lint/gitleaks 基线维护（#195 余项） | M5 审计与安全收口 | done | 2026-12-04 | PR #317（`cf22936f`）：显式 any 86→71（收敛 15 处：x402/agent-mcp/tenant/stablecoins/agent-listing-probe/schedule-daemon）；新增 `scripts/check-any-budget.mjs` 预算 ratchet 并接入 gateway CI（超预算红灯）；`TYPE_ANY_INVENTORY.md`/`AUDIT_TASKLIST.md` 同步；gitleaks 工作树 + 全历史基线（29 条）本地复核通过；CI 16/16；#195 保持 OPEN（公网 `/openapi.json` 待 #192） |
 | ACTORA-GW-130 | gateway | actora 组 | 部署脚本三问题（#240） | M5 审计与安全收口 | done | 2026-12-04 | PR #316（`d46e0418`）：① git merge 输出含 `errors.ts` 等文件名不再假阳性；② 探针 paramiko 超时由 #296 修复并留档；③ 新增 `verify_instance_config()` 生产端口 fail-closed（含 `--rollback`），收尾保留 `current-<port>` 在用 release；`DEPLOYMENT.md §3.1` 同步；CI 16/16 |
 | ACTORA-SDK-103 | sdk | actora 组 | 生成式 API 参考接入 CI | M5 审计与安全收口 | done | 2026-12-04 | PR #313（`83ddae9f`）：TypeDoc（typedoc-plugin-markdown）生成 `sdk/docs/api/` 26 文件（模块策略，确定性可复现）；`docs:api`/`docs:api:check` 脚本；CI sdk job build 后漂移门禁（源码改动未同步文档即失败）；`sdk/README.md`、`docs/INDEX.md` 登记入口；actora-sdk 镜像同步 `9f739c7`（含 #314 url-safety 夹具修复，公开 CI 绿） |
 | ACTORA-SDK-105 | sdk | actora 组 | SDK 依赖治理余项（#188） | M5 审计与安全收口 | done | 2026-12-04 | PR #308（`f57898ef`）：devDeps wagmi 2→3、vitest 2→4、viem/overrides 升 `^2.58.8`；dev-only audit 15 high/3 critical→0（移除 465 依赖）；peer 放宽 `^2.0.0 \|\| ^3.0.0`；覆盖门禁按 vitest4 口径重设（st36/br32/fn39/ln37）；`UPGRADE.md` 记私有仓 provenance 限制；#188 关闭 |
