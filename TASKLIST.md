@@ -38,7 +38,6 @@ frozen: false
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
 | ACTORA-CTR-102 | contracts | actora 组 | 合约监控与 owner 变更告警 | ⬜ | 🔽 | — | — | 待排期 |
-| ACTORA-GW-129 | gateway | actora 组 | PITR 备份增强与完整恢复演练（#185 后续） | ⬜ | 🔽 | — | — | WAL 迁独立卷/对象存储 + 异地副本 + 保留清理；完整时间点恢复演练 |
 | ACTORA-GW-131 | gateway | actora 组 | 匿名 task-result 自增 ID 枚举随访（#194 A3 Low） | ⬜ | 🔽 | — | — | 仅剩盲猜自增 ID |
 | ACTORA-MCP-105 | mcp | actora 组 | MCP 客户端目录上架跟进 | ⬜ | 🔽 | — | — | 官方 Registry / Smithery / mcp.so / Glama / PulseMCP；材料就绪，待组织权限与站点账号 |
 | ACTORA-GW-136 | gateway | actora 组 | 公开镜像独立发布链路补齐 | ⬜ | 🔽 | — | — | 见 `PUBLISH_UNIT_PLAN.md` §11：公开仓仅只读镜像，独立发布未闭环，需产品级决策（产物+部署契约 / 上游回流） |

@@ -25,6 +25,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-GW-129 | gateway | actora 组 | PITR 备份增强与完整恢复演练（#185 后续） | M5 审计与安全收口 | done | 2026-12-04 | PR #322（`42356354`）：WAL 归档迁出 PGDATA 到宿主机 `/home/ubuntu/backups/wal_archive`（bind mount，容器重建约 20s）；`archive_timeout` 60s→300s；新增 `pg_full_backup.sh`（`pg_basebackup -Fp -Xs` + `pg_verifybackup` + sha256，保留 2 份，按最旧基备 START WAL 调 `pg_archivecleanup`，预留 `PITR_OFFSITE`）与 `pitr_drill.py`（基备 + WAL 恢复到临时容器，目标时间/全量回放，表计数比对后清理）；WAL 1157 段/19G→4 段/17M、磁盘 57G/19G→39G/37G；时间点恢复目标 16:00:50+00 通过（`redo done 50/BC002F10`、timeline 2、计数一致），无目标模式复跑通过；异地副本与备份失败监控为遗留项 |
 | ACTORA-GW-112 | gateway | actora 组 | OpenAPI 覆盖 admin 与 internal 路由 | M5 审计与安全收口 | done | 2026-12-04 | PR #320（`74ef0726`）：新增 `shared/contracts/admin-endpoints.ts`（35 条：G1×19 / G3×1 / G4×15）与 `gateway/openapi.admin.json`；`buildAdminOpenApiDocument()` 逐条声明 `adminKeyAuth`（X-Admin-Key / Bearer）；`openapi:gen` 三产物 + 快照漂移门禁；`openapi.test.ts` 锁定注册表双向一致与公开文档不含 admin；`docs/INTERNAL_API.md` §11 增管理契约口径 |
 | ACTORA-GW-116 | gateway | actora 组 | 越权/SSRF/鉴权加固（#182） | M5 审计与安全收口 | done | 2026-12-04 | PR #203/#205/#206/#207/#208/#209/#215/#280，余 fiat 鉴权由 GW-102（#294）收口；生产 `dd676109` 回归：伪造 Host 403、auth 90 次 60×401+30×429、12 类危险 URL 全拒 fetch=0；issue 关闭 |
 | ACTORA-GW-118 | gateway | actora 组 | 可观测性 C1/O1/O2：健康分层/系统告警/admin 审计（#186） | M3 可观测性与值班就绪 | done | 2026-12-04 | PR #197/#267；生产 `dd676109` 回归 `platform.chain_sync_stale`（lag 463h>24h）、`admin_audit_log` 落 2 行无密钥；余日志/追踪见 GW-107/108 |
