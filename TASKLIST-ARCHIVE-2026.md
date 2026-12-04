@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.7
+version: 1.8
 status: active
 frozen: true
 ---
@@ -25,6 +25,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-GW-113 | gateway | actora 组 | OpenAPI 公开口径与覆盖补齐（/internal 拆分、fiat/payments/agents） | M4 公开契约与发布 | done | 2026-12-04 | PR #301（`e82dba7c`）；公开 15 路径 / 内部 53 路径双文档，`openapi.internal.json` 不对外，双提交物漂移门禁 |
 | ACTORA-GW-110 | gateway | actora 组 | 维护 OpenAPI 3.1 契约与错误码表 | M4 公开契约与发布 | done | 2026-12-04 | PR #300（`c47d4314`）；错误码注册表 + `components['x-error-codes']` + 文档/端点双向对账门禁 |
 | ACTORA-GW-102 | gateway | actora 组 | fiat 订阅接口增加鉴权与归属校验（#182） | M2 网关安全收口 | done | 2026-12-04 | PR #294（`a35166af`）；生产 `615679108`（gateway+g4+前端）；无凭证/无效 token 公网 401，本人 200/他人 404 由单测覆盖 |
 | ACTORA-GW-103 | gateway | actora 组 | 部署后公网 `/openapi.json` 与回归（#195） | M2 网关安全收口 | done | 2026-12-04 | PR #295；公网 200（62 路径/公开 9）；覆盖不足转 GW-113 |
