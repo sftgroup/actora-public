@@ -60,6 +60,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-MCP-102 | mcp | actora 组 | MCP 版本协商与工具变更登记 | M4 公开契约与发布 | done | 2026-12-04 | PR #304（`dcae812b`）；`initialize` 协商（受支持回显/否则回落 `2024-11-05`），客户端校验并暴露 `protocolVersion`；`gateway/mcp-tools.snapshot.json` + `npm run mcp:inventory` 漂移门禁，工具数 53/44/9 |
 | ACTORA-MCP-101 | mcp | actora 组 | 补齐 MCP 工具清单与鉴权说明 | M1 文档规范切换 | done | 2026-12-04 | `docs/mcp/README.md` |
 | ACTORA-MCP-002 | mcp | actora 组 | 标注公开镜像与 npm 发布归属私有主仓 | M4 公开契约与发布 | done | 2026-11-29 | `1740440`/`c99188a` |
 | ACTORA-MCP-001 | mcp | actora 组 | 补充 Cursor/Cline 安装说明与 `ACTORA_TOKEN` | M1 文档规范切换 | done | 2026-11-05 | `cb9f010`/`dbc03fc` |
