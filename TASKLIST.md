@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 2.0
+version: 2.1
 status: active
 frozen: false
 ---
@@ -26,9 +26,7 @@ frozen: false
 
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
-| ACTORA-GW-107 | gateway | actora 组 | pino 结构化日志与 OTel 追踪（#186） | 🔄 | 🔼 | — | 📅 2026-12-20 | PR #298 已合并（9b008d52），待生产部署回归 |
-| ACTORA-GW-108 | gateway | actora 组 | 全入口 access-log 与 request-id 透传（#186） | 🔄 | 🔼 | ACTORA-GW-107 | 📅 2026-12-20 | PR #299 已合并（a308bae6），待生产部署回归 |
-| ACTORA-GW-109 | gateway | actora 组 | 告警阈值校准与值班演练 | 🔄 | 🔽 | ACTORA-GW-107 | 📅 2026-12-31 | 2026-12-04 桌面演练+生产只读核查完成，记录见 `docs/runbook/drill-2026-12-04.md`；待部署后复测 |
+| ACTORA-GW-109 | gateway | actora 组 | 告警阈值校准与值班演练 | 🔄 | 🔽 | ACTORA-GW-107 | 📅 2026-12-31 | 2026-12-04 桌面演练+生产只读核查完成，记录见 `docs/runbook/drill-2026-12-04.md`；生产已部署 `99fb76cdf`，待复测 |
 
 ## Backlog
 
