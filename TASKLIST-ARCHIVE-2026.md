@@ -98,6 +98,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-EX-103 | examples | actora 组 | 增加自建市场最小示例 | M5 审计与安全收口 | done | 2026-12-04 | PR #319（`e313c635`）：新增 `examples/sdk-own-market.ts`（env 驱动的自建市场最小示例：公开目录 + 上架信息只读，可选 SDK 订阅），公开镜像 `actora-examples` `a71aa6b`（示例 + `example:own-market` 脚本 + README，CI typecheck 通过）；本地 mock 网关端到端验证只读分支 |
 | ACTORA-EX-105 | examples | actora 组 | 文档一致性余项（#190） | M5 审计与安全收口 | done | 2026-12-04 | PR #309（`ab2bdcf0`）：清理 e2e.yml 移除后残留（`DEPLOYMENT.md`、`test-cases-consumer-journeys.md`），`docs/PROGRESS.md` 同步 #183 关闭 / #185 PITR+PgBouncer 落地；历史 changelog 不改写；#190 关闭 |
 | ACTORA-EX-104 | examples | actora 组 | 一致性收尾主体：examples/e2e/env（#190） | M5 审计与安全收口 | done | 2026-12-03 | PR #211/#212/#282；余项见 EX-105 |
 | ACTORA-EX-102 | examples | actora 组 | 示例随 SDK/MCP 版本回归 | M4 公开契约与发布 | done | 2026-12-04 | PR #305（`99fb76cd`）；依赖标注对齐 SDK 0.27.2 / MCP 0.2.3；公开镜像 `actora-examples` `d4a3557` 补齐 quarter 周期注释、README 工具数 53/44，`npm ci && npm run typecheck` 与 CI 通过 |
