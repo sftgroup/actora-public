@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.2
+version: 1.3
 status: active
 frozen: false
 ---
@@ -18,8 +18,7 @@ frozen: false
 
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
-| ACTORA-GW-102 | gateway | actora 组 | fiat 订阅接口增加鉴权与归属校验（#182） | 🔄 | 🔺 | — | 📅 2026-12-10 | G4 交付 `fix/182-g4-fiat-auth` |
-| ACTORA-GW-103 | gateway | actora 组 | 部署后公网 `/openapi.json` 与回归（#195） | ⏳ | 🔼 | ACTORA-GW-101 | 📅 2026-12-12 | — |
+| ACTORA-GW-102 | gateway | actora 组 | fiat 订阅接口增加鉴权与归属校验（#182） | 🔄 | 🔺 | — | 📅 2026-12-10 | G4 PR #294 已合并，待部署回归 |
 | ACTORA-GW-104 | gateway | actora 组 | B3 生产四口径对账（#185） | ⏳ | 🔼 | — | 📅 2026-12-12 | 台账 111，含 202/301/302/401/601 |
 | ACTORA-GW-105 | gateway | actora 组 | GitHub token 切换 fine-grained 只读 | ⏳ | 🔺 | — | 📅 2026-12-23 | 到期前完成，写入两处 `.env.deploy` |
 | ACTORA-GW-106 | gateway | actora 组 | 解除 Keel 配额与 syncLag 阻塞（#193） | ⛔ | 🔼 | — | 📅 2026-12-20 | 外部依赖 #192/#240 |
@@ -37,6 +36,7 @@ frozen: false
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
 | ACTORA-GW-110 | gateway | actora 组 | 维护 OpenAPI 3.1 契约与错误码表 | ⏳ | 🔼 | ACTORA-GW-101 | 📅 2027-01-10 | 新增端点同 MR 更新 |
+| ACTORA-GW-113 | gateway | actora 组 | OpenAPI 公开口径与覆盖补齐（/internal 拆分、fiat/payments/agents） | ⏳ | 🔼 | — | 📅 2027-01-15 | 公网 spec 62 路径，公开仅 9；内部 53 待决策 |
 | ACTORA-SDK-102 | sdk | actora 组 | SDK 0.27.x 兼容与弃用公告 | ⏳ | 🔽 | — | 📅 2027-01-15 | npm 版本不可变 |
 | ACTORA-MCP-102 | mcp | actora 组 | MCP 版本协商与工具变更登记 | ⏳ | 🔽 | — | 📅 2027-01-15 | 52/43/9 工具数变更需登记 |
 | ACTORA-EX-102 | examples | actora 组 | 示例随 SDK/MCP 版本回归 | ⏳ | 🔽 | ACTORA-SDK-102 | 📅 2027-01-15 | CI 执行 `tsc --noEmit` |
