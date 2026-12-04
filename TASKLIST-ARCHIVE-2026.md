@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 2.3
+version: 2.4
 status: active
 frozen: true
 ---
@@ -49,6 +49,7 @@ frozen: true
 | ACTORA-GW-002 | gateway | actora 组 | 公开镜像拆分：移除临时验证脚本与 monorepo 专测 | M4 公开契约与发布 | done | 2026-11-29 | `dadddc0`/`5697de1` |
 | ACTORA-GW-001 | gateway | actora 组 | 补齐 OSS 基础文档与仓库指向修正 | M1 文档规范切换 | done | 2026-11-04 | `86be9a5` |
 | ACTORA-GW-005 | gateway | actora 组 | 平台代收 Agent 订阅法币 | M2 网关安全收口 | dropped | — | 废弃：改为发布者自备收款链接（`payment_link_url`） |
+| ACTORA-GW-115 | gateway | actora 组 | 统一链同步滞后告警去重键，消除双源重复推送 | M5 审计与安全收口 | done | 2026-12-04 | PR #306（`f179e41e0`）；health 就绪探针与 system-alerts 巡检共用 `platform:chain_sync_stale` 去重键，health 侧限定主实例；生产 `f179e41e0` 复测：同一滞后态由修复前 3 条（双 worker health ×2 + system ×1）降为 1 条，system 源首轮被共享键静默抑制，约 8min 无重复 |
 
 ## WEB
 
