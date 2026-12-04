@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.7
+version: 1.8
 status: active
 frozen: false
 ---
@@ -34,9 +34,8 @@ frozen: false
 
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
-| ACTORA-SDK-102 | sdk | actora 组 | SDK 0.27.x 兼容与弃用公告 | ⏳ | 🔽 | — | 📅 2027-01-15 | npm 版本不可变 |
 | ACTORA-MCP-102 | mcp | actora 组 | MCP 版本协商与工具变更登记 | ⏳ | 🔽 | — | 📅 2027-01-15 | 52/43/9 工具数变更需登记 |
-| ACTORA-EX-102 | examples | actora 组 | 示例随 SDK/MCP 版本回归 | ⏳ | 🔽 | ACTORA-SDK-102 | 📅 2027-01-15 | CI 执行 `tsc --noEmit` |
+| ACTORA-EX-102 | examples | actora 组 | 示例随 SDK/MCP 版本回归 | ⏳ | 🔽 | — | 📅 2027-01-15 | CI 执行 `tsc --noEmit` |
 
 ## Backlog
 

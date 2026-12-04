@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-04
-version: 1.8
+version: 1.9
 status: active
 frozen: true
 ---
@@ -51,6 +51,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-SDK-102 | sdk | actora 组 | SDK 0.27.x 兼容与弃用公告 | M4 公开契约与发布 | done | 2026-12-04 | PR #303（`1a59fa42`）；`sdk/UPGRADE.md` 支持线 0.27.x、`<0.25.0` 弃用、旧登录格式兼容期；`docs/sdk/README.md`、`docs/integration/sdk-to-gateway.md` 同步 |
 | ACTORA-SDK-101 | sdk | actora 组 | 补齐 SDK 版本矩阵与弃用策略 | M1 文档规范切换 | done | 2026-12-04 | `docs/sdk/README.md` |
 | ACTORA-SDK-002 | sdk | actora 组 | 标注公开镜像与 npm 发布归属私有主仓 | M4 公开契约与发布 | done | 2026-11-29 | `e4e1be5`/`43849bf` |
 | ACTORA-SDK-001 | sdk | actora 组 | 补齐 OSS 文档、CODEOWNERS 与 DCO 校验 | M1 文档规范切换 | done | 2026-11-04 | `272a6ad`/`63da38e` |
