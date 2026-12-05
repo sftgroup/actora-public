@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-05
-version: 1.0
+version: 1.1
 status: active
 frozen: false
 ---
@@ -39,6 +39,7 @@ frozen: false
 - Node.js 22.x / npm 10.x / TypeScript 5.5.x
 - PostgreSQL（`DATABASE_URL`）/ Redis（`REDIS_URL`）
 - 网关默认端口 `3090`；U3（MCP 与链上只读）默认 `127.0.0.1:3093`
+- 构建环境：前端与 Docker 构建在第二构建机 `192.168.1.114`；凭据不入仓
 
 网关本地启动：
 

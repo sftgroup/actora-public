@@ -3,8 +3,8 @@ doc: deploy
 project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
-updated: 2026-12-04
-version: 1.0
+updated: 2026-12-05
+version: 1.1
 status: active
 frozen: false
 ---
@@ -19,6 +19,7 @@ frozen: false
 | 环境 | 地址 | 端口 / 域名 | 账号来源 |
 |------|------|-------------|----------|
 | dev | `127.0.0.1` | 网关 `3090`；web `3100` | 本机 `.env` / `.env.local` |
+| build | `192.168.1.114`（第二构建机） | 前端与 Docker 构建 | 本机凭据，不入仓 |
 | staging | 未独立部署 | — | 以生产同构临时实例验证 |
 | prod | `pocketx-prod`（`43.159.60.46`） | 网关 `3090`、U3 `3093`、web `3100`、站点 `https://actora.codes` | 私钥与凭据仅存私有主仓与本机 `.env.deploy`（`0600`） |
 
@@ -147,6 +148,7 @@ pm2 restart actora-gateway --update-env
 
 | 日期 | 变更 | 影响 |
 |------|------|------|
+| 2026-12-05 | 环境清单补充第二构建机 `192.168.1.114`（前端与 Docker 构建） | 文档 |
 | 2026-12-04 | 建立 v2.4 部署文档与模块级 DEPLOY | 文档 |
 | 2026-11-29 | 公开镜像拆分、发布契约与 CI 子集 | 发布流程 |
 | 2026-11-08 | AA 自动续订 / 按次代扣下线 | 网关配置 |
