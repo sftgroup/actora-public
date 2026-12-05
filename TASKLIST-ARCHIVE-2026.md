@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-05
-version: 3.1
+version: 3.2
 status: active
 frozen: true
 ---
@@ -27,6 +27,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-GW-136 | gateway | actora 组 | 公开镜像独立发布链路补齐 | M4 公开契约与发布 | done | 2026-12-05 | 公开仓 `sftgroup/actora-gateway`：PR #1（`3a3d727`）新增 `release-artifact.yml`（路线 a：公开构件 + 私有部署件，不部署/无 Secret）；PR #2（`281e6f5a`）修正 Summary 校验文件名。实测 run #2 全绿，产出 `gateway-281e6f5a244e.tgz`（sha256 `d783c9ca…369cc9`），`ARTIFACT.json` `commit=281e6f5a…`、`version=0.2.0`、`node=v22.23.5`；包内含 `dist/index`、`entries/u3`、`package/lock`、`ecosystem`、`db` 110 文件，无 `deploy/`、无凭据；部署仍由私有主仓 `gw_deploy.py --from-artifact` 消费 |
 | ACTORA-GW-104 | gateway | actora 组 | B3 生产四口径对账（#185） | M2 网关安全收口 | done | 2026-12-05 | 生产 `agentx_conversation`：`502_money_numeric78.sql` 已于 2026-12-03 13:24:16Z 应用（ledger checksum `9ba8329a…e832` == 文件 sha256），迁移文件 111 == 台账 111、pending 0 / orphan 0。四口径：A 现网 `money-backfill-check --json` 11 项 rowCount/SUM/MIN/MAX 留档（`payment_vouchers` 表不存在，502 DO 块跳过；现存列脏值 0）；B 现存 10/10 列 `numeric` precision 78 / scale 0，第 11 项因表缺失 N/A；C `payment_intents` null 0/100、`chain_subscriptions` 0/1、`a2a_task_results` 3619/3642（非空 23×1e15=SUM），空串→NULL 自洽；D `node-postgres` 读 NUMERIC 返回字符串（实测），读写契约无需改。A/B/C/D 通过；#185 主体 B1–B6 均已交付，B3 由本项收口，issue 待审计组按台账关闭（异地副本等为 #185 后续，另计） |
 | ACTORA-GW-106 | gateway | actora 组 | 解除 Keel 配额与 syncLag 阻塞（#193） | M2 网关安全收口 | done | 2026-12-05 | Keel 免费发放 chain-rpc `rpc_100`（12,000,000 次，2026-12-05 01:25 CST 生效、有效期 1 年、key 不变）；三链 `eth_blockNumber` 恢复 200、近期无 429/`QUOTA_EXCEEDED`；旧游标积压经 owner 确认「无用户操作」后一次性推至各链 head-2（2026-12-05，bsc 137419750 / ethereum 26558308 / base 66076201），索引器自链头续跑（agent-transfer/reputation/a2a 等正常推进）；触发 `POST /api/v1/agents-sync` 刷新 `agents.synced_at`（23/23、owner 对账 27/0）；生产 `/readyz` 由 degraded(`chain_sync_stale`) 恢复 200（`chain=connected`、`syncLagHours≈0`、`reasons=[]`），解除 GW-127 前置阻塞；#193 其余子项（GW-132~135）不受影响 |
 | ACTORA-GW-131 | gateway | actora 组 | 匿名 task-result 自增 ID 枚举随访（#194 A3 Low） | M5 审计与安全收口 | done | 2026-12-05 | PR #324（`5457b1f9`）：匿名 `GET /task-result` 改 allowlist 投影（`task_id/agent_id/task_type/status/output_data/error_message/llm_model/tokens_used/processed_at/created_at/updated_at`），去 `input_data`/`tenant_id`/`payment_*`，新增列默认不外泄；本人（租户 UUID / 付款钱包匹配）仍返回全量 + `payments`；匿名 SSE 口径不变；回归 18/18、tsc 0、CI 16/16、生产 g3 已发版验证（2026-12-05 00:58 CST，匿名 :3092/:3090 响应已无 `tenant_id`，输出与鉴权路径不变）；残余「按 ID 盲猜 `output_data`」为 SDK a2a-daemon 匿名轮询所需（`publicReadLimiter` 120/min），接受风险；#194 已关闭（2026-12-05；审计台账 PR #325 `aad4b513`，c 压测由 GW-111 完成） |

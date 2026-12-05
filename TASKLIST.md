@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-05
-version: 3.4
+version: 3.5
 status: active
 frozen: false
 ---
@@ -29,7 +29,6 @@ frozen: false
 | Task ID | 模块 | 负责组 | 任务 | 状态 | 优先级 | 依赖 | 计划完成 | 备注 |
 |---------|------|--------|------|------|--------|------|---------|------|
 | ACTORA-MCP-105 | mcp | actora 组 | MCP 客户端目录上架跟进 | ⬜ | 🔽 | — | — | 官方 Registry / Smithery / mcp.so / Glama / PulseMCP；材料就绪，待组织权限与站点账号 |
-| ACTORA-GW-136 | gateway | actora 组 | 公开镜像独立发布链路补齐 | 🔄 | 🔽 | — | — | 定案路线 a（公开构件 + 私有部署件）：公开仓新增 `release-artifact.yml` 产出同规格 `gateway-<sha12>.tgz`（校验 ARTIFACT.json，不部署/无 Secret），部署件与凭据留私有主仓；见 `PUBLISH_UNIT_PLAN.md` §13 |
 
 ## ID 迁移映射
 
