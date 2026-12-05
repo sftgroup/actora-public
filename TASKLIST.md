@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-05
-version: 3.3
+version: 3.4
 status: active
 frozen: false
 ---
@@ -23,7 +23,6 @@ frozen: false
 | ACTORA-GW-133 | gateway | actora 组 | 真实链上小额付款冒烟（#193） | ⏸ | 🔼 | — | — | BSC/ETH/Base 测试钱包余额 0；订阅/订单核销与扣费链路未验 |
 | ACTORA-GW-134 | gateway | actora 组 | Stripe 凭据与账单文案配置（#193） | ⏸ | 🔼 | — | — | 平台 Stripe 凭证未配置；B 端套餐当前走线下申请 + 后台审批 |
 | ACTORA-GW-135 | gateway | actora 组 | OPENAI 独立 key 切换（#193） | ⏸ | 🔼 | — | — | 当前仍为 onv 共享 key；需换发 Actora 专用 |
-| ACTORA-WEB-112 | web | actora 组 | 文档规范 v2.6 整改：统一 PRD 11 段 + 内部/商务文档补齐 | 🔄 | 🔼 | ACTORA-WEB-104 | — | 按 SPEC v2.6 §4.7：`docs/prd/PRD.md` 固定 11 段并删除「里程碑映射」；新增 `README-INTERNAL.md`、`docs/business/commercial-overview.md` 并登记 INDEX；承接 WEB-104 定稿 |
 
 ## Backlog
 
