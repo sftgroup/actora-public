@@ -3,8 +3,8 @@ doc: index
 project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
-updated: 2026-12-04
-version: 1.3
+updated: 2026-12-05
+version: 1.4
 status: active
 frozen: false
 ---
@@ -40,7 +40,8 @@ frozen: false
 | gateway→contracts 契约 | [docs/integration/gateway-to-contracts.md](docs/integration/gateway-to-contracts.md) | 网关 / 合约 | actora 组 | 随合约变更 | 2026-12-04 |
 | 数据模型 | [docs/data-model.md](docs/data-model.md) | 开发 / 运维 | actora 组 | 随迁移变更 | 2026-12-04 |
 | 架构总览 | [docs/architecture/overview.md](docs/architecture/overview.md) | 所有人 | actora 组 | 随架构变更 | 2026-12-04 |
-| 产品需求（PRD v1.0） | [docs/prd/PRD.md](docs/prd/PRD.md) | 产品 / 开发 | actora 组 | 随需求变更 | 2026-12-04 |
+| 产品需求（统一 PRD v1.1，11 段） | [docs/prd/PRD.md](docs/prd/PRD.md) | 产品 / 开发 | actora 组 | 随需求变更 | 2026-12-05 |
+| 商业概览（对外销售） | [docs/business/commercial-overview.md](docs/business/commercial-overview.md) | 销售 / BD | actora 组 | 随定价策略变更 | 2026-12-05 |
 | 值班：健康异常 | [docs/runbook/gateway-health.md](docs/runbook/gateway-health.md) | 运维 / 值班 | actora 组 | 随服务变更 | 2026-12-04 |
 | 值班：限流 429 | [docs/runbook/rate-limit.md](docs/runbook/rate-limit.md) | 运维 / 值班 | actora 组 | 随策略变更 | 2026-12-04 |
 | 值班：链 RPC 异常 | [docs/runbook/chain-rpc.md](docs/runbook/chain-rpc.md) | 运维 / 值班 | actora 组 | 随链路变更 | 2026-12-04 |
@@ -71,6 +72,8 @@ frozen: false
 | 运维 / 值班 | [DEPLOY](DEPLOY.md) → [gateway 部署](docs/modules/gateway/DEPLOY.md) → [值班手册](docs/runbook/gateway-health.md) → [发布回滚](docs/runbook/deploy-rollback.md) |
 | 外部调用 | [README](README.md) → [API 契约](docs/api/actora-gateway.openapi.yaml) → [SDK](docs/sdk/README.md) → [MCP](docs/mcp/README.md) → [示例索引](examples/README.md) |
 | 产品 / 管理 | [PROGRESS](PROGRESS.md) → [TASKLIST](TASKLIST.md) → [归档卷](TASKLIST-ARCHIVE-2026.md) → [OWNERS](OWNERS.md) |
+| 项目内部 | [README-INTERNAL](README-INTERNAL.md) → [OWNERS](OWNERS.md) → [DEPLOY](DEPLOY.md) → [TASKLIST](TASKLIST.md) |
+| 销售 / BD | [商业概览](docs/business/commercial-overview.md) → [PRD](docs/prd/PRD.md) → [用户手册](docs/user-guide/README.md) |
 
 ## 四、归档卷登记
 
