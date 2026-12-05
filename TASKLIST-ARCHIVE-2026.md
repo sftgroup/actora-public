@@ -4,7 +4,7 @@ project: actora
 owner_group: actora 组
 maintainer: "@sftgroup"
 updated: 2026-12-05
-version: 3.0
+version: 3.1
 status: active
 frozen: true
 ---
@@ -67,6 +67,7 @@ frozen: true
 
 | Task ID | 模块 | 负责组 | 任务 | 里程碑 | 结果 | 完成日期 | 备注 |
 |---------|------|--------|------|--------|------|---------|------|
+| ACTORA-WEB-112 | web | actora 组 | 文档规范 v2.6 整改：统一 PRD 11 段 + 内部/商务文档补齐 | M5 审计与安全收口 | done | 2026-12-05 | PR #2（`34733f66`）：`docs/prd/PRD.md` 重排为固定 11 段并删除旧里程碑段，`status` 保持 active（WEB-104 已定稿）；新增 `README-INTERNAL.md`（6 段 / 75 行）、`docs/business/commercial-overview.md`（8 段，公开价格口径）；INDEX 登记新文档；`grep '^## '` 11 行顺序一致 |
 | ACTORA-WEB-104 | web | actora 组 | PRD 评审与定稿 | M5 审计与安全收口 | done | 2026-12-04 | PRD v1.0 定稿（`docs/prd/PRD.md`）：四项开放问题评审通过（指标首版基线、信誉沿用 ERC-8004 反馈模型、MCP 读写分级按 MCP-103 现状、多链 BSC 主 ETH/Base 待验证）；修正 MCP 工具数 53/44/9 与 FR-17 admin 契约指向；INDEX/README 同步解除「草案」标注 |
 | ACTORA-WEB-103 | web | actora 组 | 多语言文档站同步 | M5 审计与安全收口 | done | 2026-12-04 | PR #321（`1a37d5ee`）：`/docs/sdk`、`/docs/mcp` 页头/来源说明/SDK·MCP 标签抽为客户端组件 `DocsPageHeader`（`useTranslation`），随站点语言切换 en/zh-Hant/zh-CN；正文仍服务端实时渲染仓库英文 README；typecheck/lint/build 通过 |
 | ACTORA-WEB-111 | web | actora 组 | 前端钱包依赖栈预发/生产回归（#114） | M5 审计与安全收口 | done | 2026-12-04 | PR #311（`ff89315e`）：`viem ^2.58.10` 消除 ws 高危传导，audit 12→10；生产 BUILD_ID `1796387932024` 实测 viem 2.58.10、双实例 200、部署期 5xx=0；余 10 high 均为 zod 上游（`@reown/appkit-wallet` 钉 zod 3.22.4），#114 保持 OPEN 待上游升级 + 人工钱包回归 |
